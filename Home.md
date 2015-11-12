@@ -3,4 +3,7 @@ Welcome to the Kibrary wiki!
 Libarary for waveform inversion
 
 
+##Direct Solution Method
+
+
 
