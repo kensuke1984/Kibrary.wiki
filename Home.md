@@ -1,8 +1,10 @@
 Welcome to the Kibrary wiki!
 _Still editing if you have any comments, please feel free to contact [me](mailto:kensuke@earth.sinica.edu.tw)._
 
-# Kibrary
+## Kibrary
 Libarary for *waveform inversion*
+
+
 
 # Installing Java
 You need [Java SE Runtime Environment 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or higher (the latest version is strongly recommended).
