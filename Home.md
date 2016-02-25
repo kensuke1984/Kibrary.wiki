@@ -1,5 +1,5 @@
 Welcome to the Kibrary wiki!
-_Still editing if you have any comments, please feel free to contact me._
+_Still editing if you have any comments, please feel free to contact [me](mailto:kensuke@earth.sinica.edu.tw)._
 
 # Kibrary
 Libarary for *waveform inversion*
