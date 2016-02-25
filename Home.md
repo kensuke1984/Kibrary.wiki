@@ -6,7 +6,7 @@ Libarary for *waveform inversion*
 
 # Installing Java
 You need Java SE Runtime Environment 8 or higher (the latest version is strongly recommended).
-Download it from the link below if you do not have it yet. If you are not sure about the version you have, click [here](https://www.java.com/en/download/installed8.jsp) to check. 
+Download it from the link below if you do not have it yet. If you are not sure about the version you have, click <a href="https://www.java.com/en/download/installed8.jsp" target="_blank">here</a>to check. 
 
 ##Direct Solution Method
 
