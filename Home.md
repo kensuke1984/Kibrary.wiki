@@ -13,8 +13,17 @@ It consists of:
 
 Each procedure runs on each property file, which sample can be created by.
 ``` bash
-    s
+% java io.github.kensuke1984.kibrary.Property
 ```
+Once you have a property file, then you can
+``` bash
+% java io.github.kensuke1984.kibrary.Operation
+'''
+
+    System.out.println('');
+    int i=0;
+
+
 
 ##Observed waveform
 Kibrary handles dataset in [seismic analysis code(SAC)](http://ds.iris.edu/files/sac-manual/) form, which is supported broadly in data management centers(DMC) all over the world, such as [IRIS](http://ds.iris.edu/ds/nodes/dmc/).
@@ -29,9 +38,9 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 
 ###Information files for the DSM computation
 ``` bash
-    java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
+% java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
 # edit the created file
-    java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
+% java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
 
 
