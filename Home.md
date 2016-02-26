@@ -8,7 +8,7 @@ Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
 ##Operations and Properties
 Kibrary has a set of procedures for waveform inversion.
 It consists of:
-* SyntheticDSMInformationFileMaker
+* SyntheticDSMInformationFileMaker  
 a
 * b
 
