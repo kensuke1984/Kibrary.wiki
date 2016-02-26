@@ -18,7 +18,9 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 
 ###Information files for the DSM computation
 ``` bash
-java -cp /path/to/kibrary io.github.kensuke1984.kibrary.Property 
+java -cp /path/to/kibrary io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
+# edit the created file
+java -cp /path/to/kibrary io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
 
 
