@@ -15,3 +15,12 @@ Synthetic waveforms are supposed to be computed
 by <a href="http://www-solid.eps.s.u-tokyo.ac.jp/~dsm/software/software.htm" target="_blank">Direct Solution Method</a>
 
 The latest source codes of the DSM which operate with MPI can be also found in my repositories [tipsv](https://github.com/kensuke1984/tipsv) and [tish](https://github.com/kensuke1984/tish).
+
+###s
+
+
+
+
+
+
+
