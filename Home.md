@@ -18,7 +18,7 @@ Each procedure runs on each property file, which sample can be created by.
 Once you have a property file, then you can
 ``` bash
 % java io.github.kensuke1984.kibrary.Operation
-'''
+```
 
     System.out.println('');
     int i=0;
