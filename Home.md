@@ -5,6 +5,13 @@ Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
 # Kibrary
 **Kibrary** is a libarary for *waveform inversion*
 
+##Operations and Properties
+Kibrary has a set of procedures for waveform inversion.
+It consists of:
+*a
+*b
+
+
 ##Observed waveform
 Kibrary handles dataset in [seismic analysis code(SAC)](http://ds.iris.edu/files/sac-manual/) form, which is supported broadly in data management centers(DMC) all over the world, such as [IRIS](http://ds.iris.edu/ds/nodes/dmc/).
 They will make a dataset according to a request you send to a DMC.
@@ -18,9 +25,9 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 
 ###Information files for the DSM computation
 ``` bash
-java -cp /path/to/kibrary io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
+java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
 # edit the created file
-java -cp /path/to/kibrary io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
+java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
 
 
