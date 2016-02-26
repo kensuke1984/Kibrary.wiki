@@ -16,8 +16,10 @@ by <a href="http://www-solid.eps.s.u-tokyo.ac.jp/~dsm/software/software.htm" tar
 
 The latest source codes of the DSM which operate with MPI can be also found in my repositories [tipsv](https://github.com/kensuke1984/tipsv) and [tish](https://github.com/kensuke1984/tish).
 
-###s
-
+###Information files for the DSM computation
+``` bash
+java -cp /path/to/kibrary io.github.kensuke1984.kibrary.Property 
+```
 
 
 
