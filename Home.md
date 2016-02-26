@@ -1,16 +1,16 @@
 Welcome to the Kibrary wiki!
 _Still editing if you have any comments, please feel free to contact [me](mailto:kensuke@earth.sinica.edu.tw)._
+Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
 
 # Kibrary
-Libarary for *waveform inversion*
+**Kibrary** is a libarary for *waveform inversion*
 
+##Observed waveform
+Kibrary handles dataset in [seismic analysis code(SAC)](http://ds.iris.edu/files/sac-manual/) form, which is supported broadly in data management centers(DMC) all over the world, such as [IRIS](http://ds.iris.edu/ds/nodes/dmc/).
+They will make a dataset according to a request you send to a DMC.
+Kibrary supports extraction of SEED by [FDSN](http://www.fdsn.org/) and sending requests in [BREQ_FAST](http://ds.iris.edu/ds/nodes/dmc/manuals/breq_fast/)
 
-
-# Installation
-See [README](https://github.com/kensuke1984/Kibrary#installation)
-
-
-##Direct Solution Method
+##Synthetic waveform
 Synthetic waveforms are supposed to be computed 
 by <a href="http://www-solid.eps.s.u-tokyo.ac.jp/~dsm/software/software.htm" target="_blank">Direct Solution Method</a>
 
