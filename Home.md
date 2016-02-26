@@ -19,11 +19,7 @@ Once you have a property file, then you can
 ``` bash
 % java io.github.kensuke1984.kibrary.Operation
 ```
-
-    System.out.println('');
-    int i=0;
-
-
+ 
 
 ##Observed waveform
 Kibrary handles dataset in [seismic analysis code(SAC)](http://ds.iris.edu/files/sac-manual/) form, which is supported broadly in data management centers(DMC) all over the world, such as [IRIS](http://ds.iris.edu/ds/nodes/dmc/).
