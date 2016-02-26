@@ -12,9 +12,9 @@ It consists of:
 * b
 
 Each procedure runs on each property file, which sample can be created by.
-    sh i.sh
-
-
+``` bash
+    s
+```
 
 ##Observed waveform
 Kibrary handles dataset in [seismic analysis code(SAC)](http://ds.iris.edu/files/sac-manual/) form, which is supported broadly in data management centers(DMC) all over the world, such as [IRIS](http://ds.iris.edu/ds/nodes/dmc/).
