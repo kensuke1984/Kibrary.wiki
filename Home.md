@@ -8,9 +8,12 @@ Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
 ##Operations and Properties
 Kibrary has a set of procedures for waveform inversion.
 It consists of:
-* SyntheticDSMInformationFileMaker  
-a
+* io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
 * b
+
+Each procedure runs on each property file, which sample can be created by.
+    sh i.sh
+
 
 
 ##Observed waveform
