@@ -3,6 +3,12 @@ _Still editing if you have any comments, please feel free to contact [me](mailto
 Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
 
 # Kibrary
+![version][version-image]
+[![release] [release-image] ][release]
+[ ![aLicense] [alicense-image] ] [alicense]
+[ ![oLicense] [olicense-image] ] [olicense]
+[![Java8][Java8-image]] [Java8] 
+
 **Kibrary** is a libarary for *waveform inversion*
 
 ##Operations and Properties
