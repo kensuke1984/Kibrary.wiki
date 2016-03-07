@@ -45,6 +45,18 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 % java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
 
+###External applications supposed to be used
+In the Kibrary, it is supposed to use some applications.
+* 
+
+
+
+
+
+
+
+
+
 
 
 [release-image]:https://img.shields.io/badge/release-Goblin-pink.svg
