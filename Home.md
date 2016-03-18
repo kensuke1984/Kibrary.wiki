@@ -45,6 +45,9 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 % java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
 ###Source time function
+Several source time functions are prepared for convolution.
+* boxcar function
+* triangle function
 
 
 
