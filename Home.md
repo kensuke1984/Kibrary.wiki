@@ -44,8 +44,13 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 # edit the created file
 % java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
+###Source time function
 
-###External applications supposed to be used
+
+
+
+
+##External applications supposed to be used
 In the Kibrary, the below applications are supposed to be in PATH.
 * [SAC] (http://ds.iris.edu/ds/nodes/dmc/software/downloads/SAC/101-6a/)
 * [GMT] (http://gmt.soest.hawaii.edu/projects/gmt/wiki)
