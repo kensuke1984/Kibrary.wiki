@@ -49,7 +49,7 @@ Several source time functions are prepared for convolution.
 * boxcar function
 * triangle function
 
-!(http://mathurl.com/zfs9asy.png)
+![](http://mathurl.com/zfs9asy.png)
 
 
 
