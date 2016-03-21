@@ -49,7 +49,9 @@ Several source time functions are prepared for convolution.
 * boxcar function  
 ![boxcar](http://mathurl.com/hfk3958.png)  
 ![boxcarFreq](http://mathurl.com/zqa4vxk.png)  
-* triangle function
+* triangle function  
+![triangle](http://mathurl.com/h3n8rwv.png)  
+![triangleFreq](http://mathurl.com/he3s852.png)  
 
 where &tau; is a half duration.
 
