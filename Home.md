@@ -48,7 +48,7 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 Several source time functions are prepared for convolution.
 * boxcar function  
 ![boxcar](http://mathurl.com/hfk3958.png)  
-![boxcarFreq](http://http://mathurl.com/zqa4vxk.png)  
+![boxcarFreq](http://mathurl.com/zqa4vxk.png)  
 * triangle function
 
 where &tau; is a half duration.
