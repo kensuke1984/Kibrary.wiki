@@ -50,6 +50,7 @@ Several source time functions are prepared for convolution.
 ![boxcar](http://mathurl.com/hfk3958.png)
 * triangle function
 
+where &tau; is
 
 
 
