@@ -75,7 +75,7 @@ In the Kibrary, the below applications are supposed to be in PATH.
 
 
 
-[release-image]:https://img.shields.io/badge/release-Goblin-pink.svg
+[release-image]:https://img.shields.io/badge/release-Sahagin-pink.svg
 [release]:https://en.wikipedia.org/wiki/Sahuagin
 [version-image]:https://img.shields.io/badge/version-0.3.1-yellow.svg
 
