@@ -1,6 +1,6 @@
 Welcome to the Kibrary wiki!
 _Still editing if you have any comments, please feel free to contact [me](mailto:kensuke@earth.sinica.edu.tw)._
-Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
+Here are [README](https://github.com/kensuke1984/Kibrary#kibrary) and [Javadoc](https://kensuke1984.github.io/Kibrary).
 
 # Kibrary
 ![version][version-image]
