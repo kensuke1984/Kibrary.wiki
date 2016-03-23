@@ -11,6 +11,10 @@ Here is [README](https://github.com/kensuke1984/Kibrary#kibrary).
 
 **Kibrary** is a libarary for *waveform inversion*
 
+##Installation
+See [here](https://github.com/kensuke1984/Kibrary#installation)
+
+
 ##Operations and Properties
 Kibrary has a set of procedures for waveform inversion.
 It consists of:
