@@ -58,7 +58,7 @@ Several source time functions are prepared for convolution.
 ![triangleFreq](http://mathurl.com/he3s852.png)  
 * smoothed ramp function  
 ![ramp](http://mathurl.com/hhdz7lg.png)  
-![rampFreq](mathurl.com/hwbbbut.png)  
+![rampFreq](http://mathurl.com/hwbbbut.png)  
 where &tau; is a half duration.
 
 
