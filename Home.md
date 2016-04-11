@@ -64,6 +64,10 @@ Several source time functions are prepared for convolution.
   
 where &tau; is a half duration.
 
+##Checker board test
+In order to conduct checker-board tests, we must create pseudo synthetics for a model.
+Class java io.github.kensuke1984.kibrary.inversion.CheckerBoardTest.
+
 
 
 ##External applications supposed to be used
