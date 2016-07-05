@@ -48,6 +48,18 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 # edit the created file
 % java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
+
+###Create SAC file
+You obtain spector files by DSM software (tipsv, tish).
+Suppose you have the output from the software, abc.eventAPSV.spc and abc.eventASH.spc, under the current folder,
+``` bash
+%  java io.github.kensuke1984.kibrary.util.spc.SACMaker abc.eventAPSV.spc abc.eventASH.spc
+```
+then you will obtain abc.eventA.Zs, abc.eventA.Rs and abc.eventA.Ts.
+
+
+
+
 ###Source time function
 Several source time functions are prepared for convolution.
 * boxcar function  
