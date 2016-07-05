@@ -51,11 +51,11 @@ The latest source codes of the DSM which operate with MPI can be also found in m
 
 ###Create SAC file
 You obtain spector files by [the computation](#synthetic-waveform) (tipsv, tish).
-Suppose you have the output from the software, __abc.eventAPSV.spc__ and __abc.eventASH.spc__, under the current folder,
+Suppose you have the output from the software, _abc.eventAPSV.spc_ and _abc.eventASH.spc_, under the current folder,
 ``` bash
 %  java io.github.kensuke1984.kibrary.util.spc.SACMaker abc.eventAPSV.spc abc.eventASH.spc
 ```
-then you will obtain _abc.eventA.Zs_, <i>abc.eventA.Rs</i> and __abc.eventA.Ts__.
+then you will obtain _abc.eventA.Zs_, <i>abc.eventA.Rs</i> and _abc.eventA.Ts_.
 
 
 
