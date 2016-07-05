@@ -56,6 +56,8 @@ Suppose you have the output from the software, _abc.eventAPSV.spc_ and _abc.even
 %  java io.github.kensuke1984.kibrary.util.spc.SACMaker abc.eventAPSV.spc abc.eventASH.spc
 ```
 then you will obtain _abc.eventA.Zs_, <i>abc.eventA.Rs</i> and _abc.eventA.Ts_.
+If _eventA_ is found in the [Global CMT Catalogue](http://www.globalcmt.org/), 
+some information is also included in the output SAC file.
 
 
 
