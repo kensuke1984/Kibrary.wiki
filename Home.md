@@ -55,7 +55,7 @@ Suppose you have the output from the software, __abc.eventAPSV.spc__ and __abc.e
 ``` bash
 %  java io.github.kensuke1984.kibrary.util.spc.SACMaker abc.eventAPSV.spc abc.eventASH.spc
 ```
-then you will obtain __abc.eventA.Zs__, **abc.eventA.Rs** and __abc.eventA.Ts__.
+then you will obtain __abc.eventA.Zs__, <i>abc.eventA.Rs</i> and __abc.eventA.Ts__.
 
 
 
