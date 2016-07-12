@@ -2,7 +2,7 @@ ANISOtime is a utility package mainly to compute travel time in a laterally homo
 
 #INSTALLATION
 If you have *Kibrary* in your CLASSPATH, you then have access to *ANISOtime*.
-Please see [here](Kibrary/installation)
+Please see [here](Kibrary#installation)
 
 #USAGE
 ##GUI
