@@ -9,7 +9,7 @@ Here are [README](https://github.com/kensuke1984/Kibrary#kibrary) and [Javadoc](
 [ ![oLicense] [olicense-image] ] [olicense]
 [![Java8][Java8-image]] [Java8] 
 
-**Kibrary** is a libarary for *waveform inversion*
+**Kibrary** is a libarary for *waveform inversion*. Wiki for **ANISOtime** is [here](ANISOtime).
 
 ##Installation
 See [here](https://github.com/kensuke1984/Kibrary#installation)
