@@ -12,4 +12,10 @@ java io.github.kensuke1984.anisotime.ANISOtime
 ```
 
 ##CLI
-As the use of the GUI mode, 
+When you add arguments in the command of the above execution for the GUI mode,
+it works as CLI.
+
+For instance, if you want to see the usage, you can execute as below:
+``` bash
+java io.github.kensuke1984.anisotime.ANISOtime -help
+```
