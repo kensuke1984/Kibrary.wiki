@@ -78,6 +78,9 @@ Several source time functions are prepared for convolution.
   
 where &tau; is a half duration.
 
+* SCARDEC solution
+[SCARDEC Source Time Functions Databese](http://scardec.projects.sismo.ipgp.fr/) gives a databse.
+
 ##Checker board test
 In order to conduct checker-board tests, we must create pseudo synthetics for a model.
 Class java io.github.kensuke1984.kibrary.inversion.CheckerBoardTest.
