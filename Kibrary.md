@@ -79,7 +79,14 @@ Several source time functions are prepared for convolution.
 where &tau; is a half duration.
 
 * SCARDEC solution
-[SCARDEC Source Time Functions Databese](http://scardec.projects.sismo.ipgp.fr/) gives a databse.
+[SCARDEC Source Time Functions Databese](http://scardec.projects.sismo.ipgp.fr/) gives a database.
+
+##Digital filter
+We install butterworth filters designed by Saito (1978, in Japanese). 斎藤正徳 第31巻(1978年)第4号
+* Lowpass filter
+* Highpass filter
+* Bandpass filter
+* Bandstop filter
 
 ##Checker board test
 In order to conduct checker-board tests, we must create pseudo synthetics for a model.
@@ -135,7 +142,6 @@ In the Kibrary, the below applications are supposed to be in PATH.
 [net]:http://commons.apache.org/proper/commons-net/
 [eps]:http://www.abeel.be/wiki/EPSGraphics
 [mail]:https://java.net/projects/javamail/pages/Home
-
 
 
 
