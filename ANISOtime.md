@@ -1,3 +1,10 @@
+![version][version-image]
+[![release] [release-image] ][release]
+[ ![aLicense] [alicense-image] ] [alicense]
+[ ![oLicense] [olicense-image] ] [olicense]
+[![Java8][Java8-image]] [Java8] 
+
+
 ANISOtime is a utility package mainly to compute travel time in a laterally homogeneous, transversely isotropic (TI), spherically symmetric medium, is bundled in [Kibrary](Kibrary).
 
 #INSTALLATION
@@ -26,3 +33,16 @@ For instance, if you want to see the usage, you can execute as below:
 ``` bash
 java io.github.kensuke1984.anisotime.ANISOtime -help
 ```
+
+
+
+
+[release-image]:https://img.shields.io/badge/release-Sahagin-pink.svg
+[release]:https://en.wikipedia.org/wiki/Sahuagin
+[version-image]:https://img.shields.io/badge/version-0.3.1-yellow.svg
+
+[alicense-image]: http://img.shields.io/badge/license-Apache--2-blue.svg?style=flat
+[alicense]: http://www.apache.org/licenses/LICENSE-2.0
+
+[olicense-image]: http://img.shields.io/badge/license-Oracle-blue.svg?style=flat
+[olicense]: http://www.oracle.com/technetwork/licenses/bsd-license-1835287.html
