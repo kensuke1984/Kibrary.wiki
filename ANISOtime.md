@@ -46,3 +46,7 @@ java io.github.kensuke1984.anisotime.ANISOtime -help
 
 [olicense-image]: http://img.shields.io/badge/license-Oracle-blue.svg?style=flat
 [olicense]: http://www.oracle.com/technetwork/licenses/bsd-license-1835287.html
+
+
+[Java8-image]:https://img.shields.io/badge/dependencies-JRE%208-brightgreen.svg
+[Java8]:https://www.java.com/
