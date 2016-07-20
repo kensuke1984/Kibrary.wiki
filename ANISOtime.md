@@ -34,6 +34,17 @@ For instance, if you want to see the usage, you can execute as below:
 java io.github.kensuke1984.anisotime.ANISOtime -help
 ```
 
+###Catalog creation
+If you want to create a database of raypath set that shortens the time for travel time computation,
+``` bash
+java io.github.kensuke1984.anisotime.ANISOtime -mod PREM -cc /path/to/catalog
+```
+and you can consult the database for the raypath computation by
+``` bash
+java io.github.kensuke1984.anisotime.ANISOtime -rc /path/to/catalog -deg 60 -ph S
+```
+
+
 
 
 
