@@ -37,9 +37,9 @@ java io.github.kensuke1984.anisotime.ANISOtime -help
 
 
 
-[release-image]:https://img.shields.io/badge/release-Sahagin-pink.svg
-[release]:https://en.wikipedia.org/wiki/Sahuagin
-[version-image]:https://img.shields.io/badge/version-0.3.1-yellow.svg
+[release-image]:https://img.shields.io/badge/release-Tanazia-pink.svg
+[release]:http://finalfantasy.wikia.com/wiki/Tavnazia
+[version-image]:https://img.shields.io/badge/version-0.5b-yellow.svg
 
 [alicense-image]: http://img.shields.io/badge/license-Apache--2-blue.svg?style=flat
 [alicense]: http://www.apache.org/licenses/LICENSE-2.0
