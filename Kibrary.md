@@ -18,16 +18,32 @@ See [here](https://github.com/kensuke1984/Kibrary#installation)
 ##Operations and Properties
 Kibrary has a set of procedures for waveform inversion.
 It consists of:
-* io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
-* b
+* CheckerBoardTest
+* DataRequestor
+* DataSelection
+* FilterDivider
+* FirstHandler
+* FujiStaticCorrection
+* InformationFileMaker
+* LetMeInvert
+* ObservedSyntheticDatasetMaker
+* Partial1DDatasetMaker
+* PartialDatasetMaker
+* RaypathDistribution
+* SecondHandler
+* SpcSAC
+* SshDSMInformationFileMaker
+* SyntheticDSMInformationFileMaker
+* TakeuchiStaticCorrection
+* TimewindowMaker
 
 Each procedure runs on each property file, which sample can be created by.
 ``` bash
-% java io.github.kensuke1984.kibrary.Property
+% kibrary_property
 ```
 Once you have a property file, then you can
 ``` bash
-% java io.github.kensuke1984.kibrary.Operation
+% kibrary_operation
 ```
  
 
