@@ -13,9 +13,9 @@ If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/K
 
 #Velocity model
 *ANISOtime* includes the following well-known velocity structures:  
-[PREM](http://ds.iris.edu/ds/products/emc-prem/)(PREM)  
-[AK135](http://ds.iris.edu/ds/products/emc-ak135-f/)(AK135)  
-[Isotropic PREM](http://www.sciencedirect.com/science/article/pii/0031920181900467)(iPREM)
+[PREM](http://ds.iris.edu/ds/products/emc-prem/)(prem)  
+[AK135](http://ds.iris.edu/ds/products/emc-ak135-f/)(ak135)  
+[Isotropic PREM](http://www.sciencedirect.com/science/article/pii/0031920181900467)(iprem)
 
 Names in the parenthesis are to be used as a model name in CLI.
 
