@@ -19,7 +19,7 @@ If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/K
 
 Names in the parenthesis are to be used as a model name in CLI.
 
-Hereinafter, ~/.Kibrary/bin is assumed to be in PATH.
+Hereinafter, ```~/.Kibrary/bin``` is assumed to be in PATH.
 
 #USAGE
 ##GUI
