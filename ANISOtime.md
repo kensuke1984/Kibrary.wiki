@@ -19,12 +19,13 @@ If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/K
 
 Names in the parenthesis are to be used as a model name in CLI.
 
+Hereinafter, ~/.Kibrary/bin is assumed to be in PATH.
 
 #USAGE
 ##GUI
 If you want to use *ANISOtime* in its GUI mode, execute *ANISOtime* as below:
 ``` bash
-java io.github.kensuke1984.anisotime.ANISOtime
+anisotime
 ```
 
 ##CLI
@@ -33,19 +34,25 @@ it works as CLI.
 
 For instance, if you want to see the usage, you can execute as below:
 ``` bash
-java io.github.kensuke1984.anisotime.ANISOtime -help
+anisotime -help
 ```
 
 ###Catalog creation
 If you want to create a database of raypath set that shortens the time for travel time computation,
 ``` bash
-java io.github.kensuke1984.anisotime.ANISOtime -mod PREM -cc /path/to/catalog
+anisotime -mod prem
 ```
-and you can consult the database for the raypath computation by
+it creates a catalog and the catalog is used from the next use.  
+If you want to specify a catalog for the raypath computation:
 ``` bash
-java io.github.kensuke1984.anisotime.ANISOtime -rc /path/to/catalog -deg 60 -ph S
+anisotime -rc /path/to/catalog -deg 60 -ph S
 ```
 
+###Record section
+If you want to create an S wave record section for an epicentral distance range,
+```bash
+anisotime -rs start,end,interval -ph S -mod prem
+```
 
 
 
