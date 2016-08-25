@@ -32,6 +32,29 @@ anisotime
 When you add arguments in the command of the above execution for the GUI mode,
 it works as CLI.
 
+###Arguments
+* -dec <arg> Number of decimal places for output.
+* -deg <arg> Epicentral distance &Delta; [deg].
+* -h <arg>   Depth of source [km] (default:0)
+* -mod <arg> Structure (default:prem)
+* -help Prints the usage. <u>This option has the highest priority.</u>
+* -ph, --phase <arg> Seismic phases (default:P,PCP,PKiKP,S,ScS,SKiKS)
+* -p <arg> Ray parameter
+* -v, --version Shows information of the tool. <u>This option has the 2nd highest priority.</u>
+* -SH Computes travel time for SH (default:SH)
+* -SV Computes travel time for SV (default:SH)
+* -dD <arg> Parameter for a catalog creation (dΔ).
+* -dR <arg> Integral interval [km] (default:10.0)
+* -eps  output path figure
+* -o <arg> Directory for a record section. It must not exist before the launch.
+* --delta  show only epicentral distances
+* --rayp   show only ray parameters
+* --time     show only travel times
+* -rc, --read-catalog <arg> Path of a catalog for which travel times are computed.
+* -rs, --record-section <arg>   start,end(,interval) [deg] Computes a table of a record section for the range.
+
+  
+
 For instance, if you want to see the usage, you can execute as below:
 ``` bash
 anisotime -help
@@ -49,11 +72,11 @@ anisotime -rc /path/to/catalog -deg 60 -ph S
 ```
 
 ###Record section
-If you want to create an S wave record section for an epicentral distance range,
+If you want to create P and S wave record sections for an epicentral distance range ```start``` to ```end``` with interval ```interval``` and let the results in ```/path/to/out``` (must not exist before the launch),
 ```bash
-anisotime -rs start,end,interval -ph S -mod prem
+anisotime -rs start,end,interval -ph P,S -mod prem -o /path/to/out
 ```
-
+Without ```-o```, it shows the result in the standard output.
 
 
 
