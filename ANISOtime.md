@@ -80,7 +80,7 @@ Without ```-o```, it shows the result in the standard output.
 
 
 
-[release-image]:https://img.shields.io/badge/release-Tanazia-pink.svg
+[release-image]:https://img.shields.io/badge/release-Tavnazia-pink.svg
 [release]:http://finalfantasy.wikia.com/wiki/Tavnazia
 [version-image]:https://img.shields.io/badge/version-0.5b-yellow.svg
 
