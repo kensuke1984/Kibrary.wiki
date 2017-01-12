@@ -6,11 +6,16 @@ Wikipedia for Monte Carlo method is
 
 Main contents for the method are
 
-1. [Model generation](###model-generation)
-2. Data generation -- DataGenerator
-3. Data comparison -- DataComparator
-4. Model probability -- ModelProbability
+1. [Model generation](#model-generation)
+2. [Data generation](#Data-Generation)
+3. [Data comparison](#Data-Comparison)
+4. [Model probability](#Model-Probability)
 
 
 ###Model generation
 
+###Data generation
+
+###Data comparison
+
+###Model probability
