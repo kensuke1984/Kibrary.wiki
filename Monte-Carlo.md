@@ -13,9 +13,15 @@ Main contents for the method are
 
 
 ###Model generation
+You should make a class that implements ModelGenerator.
 
 ###Data generation
+You should make a class that implements DataGenerator.
 
 ###Data comparison
+You should make a class that implements DataComparator.
 
 ###Model probability
+You should make a class that implements ModelProbability.
+
+
