@@ -4,7 +4,10 @@ Wikipedia for Monte Carlo method is
 * [English](https://en.wikipedia.org/wiki/Monte_Carlo_method)
 * [Japanese](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%B3%E3%83%86%E3%82%AB%E3%83%AB%E3%83%AD%E6%B3%95)
 
-1. Model generation
-2. Data generation
-3. Data comparison
-4. Model probability
+Main contents for the method are
+1. Model generation -- ModelGenerator
+2. Data generation -- DataGenerator
+3. Data comparison -- DataComparator
+4. Model probability -- ModelProbability
+
+
