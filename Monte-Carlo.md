@@ -7,9 +7,9 @@ Wikipedia for Monte Carlo method is
 Main contents for the method are
 
 1. [Model generation](#model-generation)
-2. [Data generation](#Data-Generation)
-3. [Data comparison](#Data-Comparison)
-4. [Model probability](#Model-Probability)
+2. [Data generation](#data-generation)
+3. [Data comparison](#data-comparison)
+4. [Model probability](#model-probability)
 
 
 ###Model generation
