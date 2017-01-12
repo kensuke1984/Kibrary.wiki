@@ -116,7 +116,7 @@ Class java io.github.kensuke1984.kibrary.inversion.CheckerBoardTest.
 
 ##Monte Carlo Method
 Utilities for an inversion by Monte Carlo method can be used.
-Please see [here](montecarlo)
+Please see [here](monte-carlo)
 
 
 ##External applications supposed to be used
