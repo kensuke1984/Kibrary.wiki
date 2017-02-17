@@ -103,6 +103,12 @@ where &tau; is a half duration.
 * SCARDEC solution
 [SCARDEC Source Time Functions Databese](http://scardec.projects.sismo.ipgp.fr/) gives a database.
 
+##Partial derivatives
+Partial derivatives are obtained by several computation packages such as sshshi, which are not public please contact me if you need the software.
+
+In Fuji _et al_. (2010), conversion of the partial derivatives with respect to &mu;<sub>0</sub> to q is written.
+According to it, the class FujiConversion makes partial derivatives with respect to q (quality factor, &ne; Q<sub>&mu;</sub> but 1/Q<sub>&mu;</sub>)
+
 ##Digital filter
 We install butterworth filters designed by Saito (1978, in Japanese). 斎藤正徳 第31巻(1978年)第4号
 * Lowpass filter
