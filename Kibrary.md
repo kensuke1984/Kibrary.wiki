@@ -4,10 +4,10 @@ Here are [README](https://github.com/kensuke1984/Kibrary#kibrary) and [Javadoc](
 
 # Kibrary
 ![version][version-image]
-[![release] [release-image] ][release]
-[ ![aLicense] [alicense-image] ] [alicense]
-[ ![oLicense] [olicense-image] ] [olicense]
-[![Java8][Java8-image]] [Java8] 
+[![release][release-image]][release]
+[![aLicense][alicense-image]][alicense]
+[![oLicense][olicense-image]][olicense]
+[![Java8][Java8-image]][Java8] 
 
 **Kibrary** is a libarary for *waveform inversion*. Wiki for **ANISOtime** is [here](ANISOtime).
 
