@@ -11,11 +11,11 @@ Here are [README](https://github.com/kensuke1984/Kibrary#kibrary) and [Javadoc](
 
 **Kibrary** is a libarary for *waveform inversion*. Wiki for **ANISOtime** is [here](ANISOtime).
 
-##Installation
+## Installation
 See [here](https://github.com/kensuke1984/Kibrary#installation)
 
 
-##Operations and Properties
+## Operations and Properties
 Kibrary has a set of procedures for waveform inversion.
 It consists of:
 * CheckerBoardTest
@@ -47,31 +47,31 @@ Once you have a property file, then you can
 ```
  
 
-##Observed waveform
+## Observed waveform
 Kibrary handles dataset in [seismic analysis code(SAC)](http://ds.iris.edu/files/sac-manual/) form, which is supported broadly in data management centers(DMC) all over the world, such as [IRIS](http://ds.iris.edu/ds/nodes/dmc/).
 They will make a dataset according to a request you send to a DMC.
 Kibrary supports extraction of SEED by [FDSN](http://www.fdsn.org/) and sending requests in [BREQ_FAST](http://ds.iris.edu/ds/nodes/dmc/manuals/breq_fast/)
 
-###Request  
+### Request  
 Document under construction. Use DataRequestor.
 
-###Unarchive by FirstHandler
+### Unarchive by FirstHandler
 FirstHandler unpacks the seed file.
 
-##Synthetic waveform
+## Synthetic waveform
 Synthetic waveforms are supposed to be computed 
 by <a href="http://www-solid.eps.s.u-tokyo.ac.jp/~dsm/software/software.htm" target="_blank">Direct Solution Method</a> (DSM)
 
 The latest source codes of the DSM which operate with MPI can be also found in my repositories [tipsv](https://github.com/kensuke1984/tipsv) and [tish](https://github.com/kensuke1984/tish).
 
-###Information files for the DSM computation
+### Information files for the DSM computation
 ``` bash
 % java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker
 # edit the created file
 % java io.github.kensuke1984.kibrary.dsminformation.SyntheticDSMInformationFileMaker (the created file)
 ```
 
-###Create SAC file
+### Create SAC file
 You obtain spector files by [the computation](#synthetic-waveform) (tipsv, tish).
 Suppose you have the output from the software, _abc.eventAPSV.spc_ and _abc.eventASH.spc_, under the current folder,
 ``` bash
@@ -84,7 +84,7 @@ some information is also included in the output SAC file.
 
 
 
-###Source time function
+### Source time function
 Several source time functions are prepared for convolution.
 * boxcar function  
 ![boxcar](http://mathurl.com/hfk3958.png)  
@@ -103,13 +103,13 @@ where &tau; is a half duration.
 * SCARDEC solution
 [SCARDEC Source Time Functions Databese](http://scardec.projects.sismo.ipgp.fr/) gives a database.
 
-##Partial derivatives
+## Partial derivatives
 Partial derivatives are obtained by several computation packages such as sshshi, which are not public please contact me if you need the software.
 
 In Fuji _et al_. (2010), conversion of the partial derivatives with respect to &mu;<sub>0</sub> to q is written.
 According to it, the class FujiConversion makes partial derivatives with respect to q (quality factor, &ne; Q<sub>&mu;</sub> but 1/Q<sub>&mu;</sub>)
 
-##Digital filter
+## Digital filter
 We install butterworth filters designed by Saito (1978, in Japanese). 斎藤正徳 第31巻(1978年)第4号
 * Lowpass filter
 * Highpass filter
@@ -120,12 +120,12 @@ We install butterworth filters designed by Saito (1978, in Japanese). 斎藤正�
 In order to conduct checker-board tests, we must create pseudo synthetics for a model.
 Class java io.github.kensuke1984.kibrary.inversion.CheckerBoardTest.
 
-##Monte Carlo Method
+## Monte Carlo Method
 Utilities for an inversion by Monte Carlo method can be used.
 Please see [here](monte-carlo)
 
 
-##External applications supposed to be used
+## External applications supposed to be used
 In the Kibrary, the below applications are supposed to be in PATH.
 * [SAC] (http://ds.iris.edu/ds/nodes/dmc/software/downloads/SAC/101-6a/)
 * [GMT] (http://gmt.soest.hawaii.edu/projects/gmt/wiki)
