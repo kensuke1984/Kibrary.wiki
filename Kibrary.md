@@ -116,7 +116,7 @@ We install butterworth filters designed by Saito (1978, in Japanese). 斎藤正�
 * Bandpass filter
 * Bandstop filter
 
-##Checker board test
+## Checker board test
 In order to conduct checker-board tests, we must create pseudo synthetics for a model.
 Class java io.github.kensuke1984.kibrary.inversion.CheckerBoardTest.
 
