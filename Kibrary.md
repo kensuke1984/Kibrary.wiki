@@ -135,8 +135,8 @@ Please see [here](monte-carlo)
 
 ## External applications supposed to be used
 In the Kibrary, the below applications are supposed to be in PATH.
-* [SAC] (http://ds.iris.edu/ds/nodes/dmc/software/downloads/SAC/101-6a/)
-* [GMT] (http://gmt.soest.hawaii.edu/projects/gmt/wiki)
+* [SAC](http://ds.iris.edu/ds/nodes/dmc/software/downloads/SAC/101-6a/)
+* [GMT](http://gmt.soest.hawaii.edu/projects/gmt/wiki)
 * [rdseed](https://ds.iris.edu/ds/nodes/dmc/manuals/rdseed/)
 * [evalresp](http://ds.iris.edu/ds/nodes/dmc/software/downloads/evalresp/)
 
