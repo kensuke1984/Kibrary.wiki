@@ -11,6 +11,16 @@ ANISOtime is a utility package mainly to compute travel time in a laterally homo
 If you have *Kibrary* in your CLASSPATH, you then have access to *ANISOtime*.
 If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/Kibrary#installation).
 
+## Catalog
+
+Catalogs for [velocity models](velocity-model) are prepared. Download an [archive](https://www.dropbox.com/s/l0w1abpfgn1ze38/piac.tar?dl=1) and extract it into ```KIBRARY_HOME/share```. In most cases, ```KIBRARY_HOME``` is created in ```HOME```.
+If you are not sure where ```HOME``` is,
+
+    java -cp /path/to/anisotime io.github.kensuke1984.kibrary.Environment
+
+will tell you the location.
+
+
 # Velocity model
 *ANISOtime* includes the following well-known velocity structures:  
 [PREM](http://ds.iris.edu/ds/products/emc-prem/)(prem)  
