@@ -10,6 +10,7 @@ ANISOtime is a utility package mainly to compute travel time in a laterally homo
 # INSTALLATION
 If you have *Kibrary* in your CLASSPATH, you then have access to *ANISOtime*.
 If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/Kibrary#installation).
+In case you prefer an instant use, please download [this](https://www.dropbox.com/s/5qej6jl5l7bkb6r/anisotime?dl=1).
 
 ## Catalog
 
