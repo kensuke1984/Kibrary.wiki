@@ -12,6 +12,11 @@ If you already have *Kibrary* installed, you then have access to *ANISOtime*.
 If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/Kibrary#installation).
 In case you prefer an instant use, please download [this](https://www.dropbox.com/s/5qej6jl5l7bkb6r/anisotime?dl=1).
 Batch file for Windows can be downloaded [here](https://www.dropbox.com/s/xddzt0fg9bibvjr/anisotime.bat?dl=1).
+For Windows users:
+
+    cd "/path/of/anisotime.bat"
+    anisotime (options)
+
 
 
 ## Catalog
