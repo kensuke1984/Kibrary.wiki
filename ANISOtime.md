@@ -95,9 +95,9 @@ Without ```-o```, it shows the result in the standard output.
 
 
 
-[release-image]:https://img.shields.io/badge/release-Tavnazia-pink.svg
-[release]:http://finalfantasy.wikia.com/wiki/Tavnazia
-[version-image]:https://img.shields.io/badge/version-0.5b-yellow.svg
+[release-image]:https://img.shields.io/badge/release-Limsa-pink.svg
+[release]:https://finalfantasy.fandom.com/wiki/Limsa_Lominsa
+[version-image]:https://img.shields.io/badge/version-1.3.1.4b-yellow.svg
 
 [alicense-image]: http://img.shields.io/badge/license-Apache--2-blue.svg?style=flat
 [alicense]: http://www.apache.org/licenses/LICENSE-2.0
