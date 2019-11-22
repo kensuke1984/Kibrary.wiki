@@ -151,9 +151,9 @@ In the Kibrary, the below applications are supposed to be in PATH.
 
 
 
-[release-image]:https://img.shields.io/badge/release-Sahagin-pink.svg
-[release]:https://en.wikipedia.org/wiki/Sahuagin
-[version-image]:https://img.shields.io/badge/version-0.4.1-yellow.svg
+[release-image]:https://img.shields.io/badge/release-Titan-pink.svg
+[release]:https://en.wikipedia.org/wiki/Titan_(mythology)
+[version-image]:https://img.shields.io/badge/version-0.4.5-yellow.svg
 
 [alicense-image]: http://img.shields.io/badge/license-Apache--2-blue.svg?style=flat
 [alicense]: http://www.apache.org/licenses/LICENSE-2.0
