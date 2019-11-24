@@ -18,23 +18,6 @@ For Windows users:
     // You can get this path when you drag and drop the file on the prompt.
     $ "/path/of/anisotime.bat" (options)
 
-
-
-## Catalog
-
-Catalogs for [velocity models](velocity-model) are prepared. Download an [archive](https://www.dropbox.com/s/l0w1abpfgn1ze38/piac.tar?dl=1) and extract it into ```KIBRARY_HOME/share```. When you have ```tar``` installed, you can extract as below
-
-    tar xf pica.tar
-
-There will be ```{prem|iprem|ak135}.cat```.
- In most cases, ```KIBRARY_HOME``` is created in ```HOME```.
-If you are not sure where ```HOME``` is,
-
-    java -cp /path/to/anisotime io.github.kensuke1984.kibrary.Environment
-
-will tell you the location.
-
-
 # Velocity model
 *ANISOtime* includes the following well-known velocity structures:  
 [PREM](http://ds.iris.edu/ds/products/emc-prem/)(prem)  
