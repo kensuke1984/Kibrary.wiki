@@ -10,12 +10,21 @@ ANISOtime is a utility package mainly to compute travel time in a laterally homo
 # INSTALLATION
 If you already have *Kibrary* installed, you then have access to *ANISOtime*.
 If you do not have *Kibrary*, please see [here](https://github.com/kensuke1984/Kibrary#installation).
-In case you prefer an instant use, please download [this](https://www.dropbox.com/s/5qej6jl5l7bkb6r/anisotime?dl=1).
+
+In case you prefer an instant use, 
+
+### For macOS or Linux users:
+ 
+Please download [this](https://www.dropbox.com/s/5qej6jl5l7bkb6r/anisotime?dl=1).
+
+    $ chmod +x /path/to/anisotime
+    $ /path/to/anisotime (OPTIONS)
+
+### For Windows users:
+
 Batch file for Windows can be downloaded [here](https://www.dropbox.com/s/xddzt0fg9bibvjr/anisotime.bat?dl=1).
 
-For Windows users:
-
-    // You can get this path when you drag and drop the file on the prompt.
+    // You can easily get this path when you drag and drop the file on the prompt.
     $ "/path/of/anisotime.bat" (options)
 
 # Velocity model
@@ -32,6 +41,7 @@ Hereinafter, ```~/.Kibrary/bin``` is assumed to be in PATH.
 ## GUI
 If you want to use *ANISOtime* in its GUI mode, execute *ANISOtime* as below:
 ``` bash
+//GUI mode runs when you activate ANISOtime without any options.
 anisotime
 ```
 
