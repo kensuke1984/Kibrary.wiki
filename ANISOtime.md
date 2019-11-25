@@ -15,10 +15,13 @@ In case you prefer an instant use,
 
 ### For macOS or Linux users:
  
-Please download [this](https://www.dropbox.com/s/5qej6jl5l7bkb6r/anisotime?dl=1).
+Please download [this][anisotime] and run as below:
 
-    $ chmod +x /path/to/anisotime
-    $ /path/to/anisotime (OPTIONS)
+    //When you want to download the file under /path/to 
+    $ anisotime=/path/to/anisotime
+    $ wget -O $anisotime https://bit.ly/2XI9KT7 || curl -L -o $anisotime https://bit.ly/2XI9KT7
+    $ chmod +x $anisotime
+    $ $anisotime (OPTIONS)
 
 ### For Windows users:
 
@@ -107,6 +110,7 @@ Without ```-o```, it shows the result in the standard output.
 [olicense-image]: http://img.shields.io/badge/license-Oracle-blue.svg?style=flat
 [olicense]: http://www.oracle.com/technetwork/licenses/bsd-license-1835287.html
 
+[anisotime]: https://bit.ly/2XI9KT7
 
 [Java8-image]:https://img.shields.io/badge/dependencies-JRE%208-brightgreen.svg
 [Java8]:https://www.java.com/
