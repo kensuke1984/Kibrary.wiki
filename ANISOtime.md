@@ -15,7 +15,7 @@ In case you prefer an instant use,
 
 ### For macOS or Linux users:
  
-Please download [this][anisotime] and run as below:
+Please download [this][anisosh] and run as below:
 
     //When you want to download the file under /path/to 
     $ anisotime=/path/to/anisotime
@@ -25,7 +25,7 @@ Please download [this][anisotime] and run as below:
 
 ### For Windows users:
 
-Batch file for Windows can be downloaded [here](https://www.dropbox.com/s/xddzt0fg9bibvjr/anisotime.bat?dl=1).
+Batch file for Windows can be downloaded [here][anisobatch].
 
     // You can easily get this path when you drag and drop the file on the prompt.
     $ "/path/of/anisotime.bat" (options)
@@ -110,7 +110,8 @@ Without ```-o```, it shows the result in the standard output.
 [olicense-image]: http://img.shields.io/badge/license-Oracle-blue.svg?style=flat
 [olicense]: http://www.oracle.com/technetwork/licenses/bsd-license-1835287.html
 
-[anisotime]: https://bit.ly/2XI9KT7
+[anisosh]: https://bit.ly/2XI9KT7
+[anisobatch]: https://bit.ly/2QUnqJr
 
 [Java8-image]:https://img.shields.io/badge/dependencies-JRE%208-brightgreen.svg
 [Java8]:https://www.java.com/
