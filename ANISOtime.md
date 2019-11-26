@@ -38,7 +38,7 @@ Batch file for Windows can be downloaded [here][anisobatch].
 
 Names in the parenthesis are to be used as a model name in CLI.
 
-Hereinafter, ```~/.Kibrary/bin``` is assumed to be in PATH.
+Hereinafter, ```/path/to/Kibrary/bin``` is assumed to be in PATH.
 
 # USAGE
 ## GUI
