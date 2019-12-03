@@ -25,7 +25,7 @@ Please download [this][anisosh] and run as below:
 
 ### For Windows users:
 
-Please [check](http://bit.ly/2PbUbz0) if you have Java Runtime Environment.
+Please [check](https://bit.ly/2r9KA3J) if you have Java Runtime Environment.
 Batch file for Windows can be downloaded [here][anisobatch].
 
     // You can easily get this path when you drag and drop the file on the prompt.
