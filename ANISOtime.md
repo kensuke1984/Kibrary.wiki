@@ -19,7 +19,7 @@ Please download [this][anisosh] and run as below:
 
     //When you want to download the file under /path/to 
     $ anisotime=/path/to/anisotime
-    $ wget -q -O $anisotime https://bit.ly/2XI9KT7 || curl -qL -o $anisotime https://bit.ly/2XI9KT7
+    $ wget -q -O $anisotime https://bit.ly/2Xdq5QI || curl -qL -o $anisotime https://bit.ly/2Xdq5QI
     $ chmod +x $anisotime
     $ $anisotime (OPTIONS)
 
