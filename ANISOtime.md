@@ -1,7 +1,6 @@
 ![version][version-image]
 [ ![release][release-image] ][release]
-[ ![aLicense][alicense-image] ][alicense]
-[ ![oLicense][olicense-image] ][olicense]
+[ ![gplicense][gplicense-image] ][gplicense]
 [ ![Java8][Java8-image] ][Java8] 
 
 
@@ -101,12 +100,12 @@ Without ```-o```, it shows the result in the standard output.
 
 
 
-[release-image]:https://img.shields.io/badge/release-Limsa-pink.svg
-[release]:https://finalfantasy.fandom.com/wiki/Limsa_Lominsa
-[version-image]:https://img.shields.io/badge/version-1.3.1.4b-yellow.svg
+[release-image]:https://img.shields.io/badge/release-Taoyuan-pink.svg
+[release]:https://en.wikipedia.org/wiki/Taoyuan,_Taiwan
+[version-image]:https://img.shields.io/badge/version-1.3.8b-yellow.svg
 
-[alicense-image]: http://img.shields.io/badge/license-Apache--2-blue.svg?style=flat
-[alicense]: http://www.apache.org/licenses/LICENSE-2.0
+[gplicense]: https://www.gnu.org/licenses/gpl-3.0.html
+[gplicense-image]: http://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat
 
 [olicense-image]: http://img.shields.io/badge/license-Oracle-blue.svg?style=flat
 [olicense]: http://www.oracle.com/technetwork/licenses/bsd-license-1835287.html
