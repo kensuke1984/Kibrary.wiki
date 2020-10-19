@@ -1,13 +1,11 @@
-# Tutorial for waveform inversion
-
 **Note**: This tutorial use the "anselme" branch of the Kibrary project.
 
-## 1. Prerequisite
+# 1. Prerequisite
 - Check you have Java 8 installed on your system
 - Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1)
 - Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip) 
 
-## 2. Pre-tests (optional but recommended)
+# 2. Pre-tests (optional but recommended)
 
 ### SHBPCAT
 In folder ```shbpcat```:
@@ -42,7 +40,7 @@ head -n 5 XY01.340A_TA.PB...SH.spc.txt <(java io.github.kensuke1984.kibrary.quic
 
 
 
-## 3. Computation of partial derivatives
+# 3. Computation of partial derivatives
 
 ```java
 java io.github.kensuke1984.kibrary.Property
