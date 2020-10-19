@@ -5,6 +5,42 @@
 ## Prerequisite
 - Check you have Java 8 installed on your system
 - Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1)
+- Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip) 
+
+## Pre-tests (optional but recommended)
+
+### SHBPCAT
+In folder ```shbpcat```:
+
+```bash
+make
+cd examples
+cp -r AK135 AK135_TEST
+mpirun -n 3 ../mpi-shbpcat < AK135_SH_5.inf
+```
+The run should complete in less than 1 minute. You can compare the results with pre-computed files:
+
+```bash
+head -n 5 XY01.340A_TA.PB...SH.spc.txt <(java io.github.kensuke1984.kibrary.quick.LookAtBPspc XY01.340A_TA.PB...SH.spc)
+```
+**Note**: There might be small differences, but they should be within ~10^-8 %
+
+### PSVBPCAT
+In folder ```psvbpcat```:
+
+```bash
+make
+cd examples
+cp -r AK135 AK135_TEST
+mpirun -n 1 ../mpi-psvbpcat < AK135_PSV.inf
+```
+The run should complete in less than 2 minute. You can compare the results with pre-computed files:
+```bash
+head -n 5 XY01.340A_TA.PB...SH.spc.txt <(java io.github.kensuke1984.kibrary.quick.LookAtBPspc XY01.340A_TA.PB...SH.spc)
+```
+**Note**: There might be small differences, but they should be within ~10^-8 %
+
+
 
 ## Computation of partial derivatives
 
@@ -60,3 +96,12 @@ The ```threedPartial``` folder contains 4 folders with input files for computati
 - FPinfo: for the forward-propagated wavefield using [shfp]() and [psvfp]()
 - FPcat and BPinfo: not used in this tutorial
 
+```bash
+cd BPcat
+mpirun -n 8 mpi-shbpcat < PREM_SH.inf
+```
+
+```bash
+cd FPinfo/031704A
+mpirun -n 4 mpi-shfp < PREM_SH.inf
+```
