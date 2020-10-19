@@ -4,7 +4,7 @@
 
 ## Prerequisite
 - Check you have Java 8 installed on your system
-- Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=0)
+- Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1)
 
 ## Computation of partial derivatives
 
