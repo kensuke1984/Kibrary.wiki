@@ -2,6 +2,10 @@
 
 **Note**: This tutorial use the "anselme" branch of the Kibrary project.
 
+## Prerequisite
+- Check you have Java 8 installed on your system
+- Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=0)
+
 ## Computation of partial derivatives
 
 ```java
@@ -50,4 +54,9 @@ Run
 ```bash
 java io.github.kensuke1984.kibrary.Operation ifm.properties
 ```
+
+The ```threedPartial``` folder contains 4 folders with input files for computation of partial derivatives using DSM:
+- BPcat: for catalog of backward-propagated wavefield using [shbpcat](https://github.com/afeborgeaud/shbpcat) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat)
+- FPinfo: for the forward-propagated wavefield using [shfp]() and [psvfp]()
+- FPcat and BPinfo: not used in this tutorial
 
