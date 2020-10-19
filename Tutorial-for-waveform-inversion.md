@@ -3,7 +3,7 @@
 # 1. Prerequisite
 - Check you have Java 8 installed on your system
 - Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1)
-- Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip) 
+- Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
 
 # 2. Pre-tests (optional but recommended)
 
