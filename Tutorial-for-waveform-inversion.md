@@ -38,13 +38,133 @@ head -n 5 XY01.340A_TA.PB...SH.spc.txt <(java io.github.kensuke1984.kibrary.quic
 ```
 **Note**: There might be small differences, but they should be within ~10^-8 %
 
+# 2. Computation of synthetics
 
+```bash
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```19``` (SyntheticDSMInformationFileMaker). Rename the output file to ```sdsmifm.properties```.
 
-# 3. Computation of partial derivatives
+```
+structureFile PREM
+tlen 3276.8
+np 512
+```
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.Operation sdsmifm.properties
+```
+Rename the output folder to ```synthetic```
+
+```
+cd synthetic/031704A
+mpirun -n 8 mpi-tipsv < PREM_PSV
+mpirun -n 8 mpi-tish < PREM_SH
+```
+
+```bash
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```17``` (SPC_SAC). Rename the output file to ```ss.properties```.
+
+```
+components Z T
+psvPath .
+shPath .
+sourceTimeFunction 2
+```
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.Operation ss.properties
+```
+Rename the output folder to ```sac```
 
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
+When prompted to, enter ```4``` (FilterDivider)
+Rename the output file to ```fd.properties```
+
+```
+components Z T
+obsPath ..
+synPath sac
+lowFreq 0.005
+highFreq 0.08
+filter bandpass
+np 4
+backward false
+```
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.Operation fd.properties
+```
+Rename the output folder to ```filtered```
+
+# 3. Time windows
+In folder ```filtered```, run
+
+```bash
+java io.github.kensuke1984.kibrary.timewindow.addons.MakeWindowPcPandScS
+```
+
+# 4. Static corrections
+
+In folder ```filtered```, run
+
+```java
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```6``` (FujiStaticCorrection).
+Rename the output file to fsc.properties
+
+```
+components Z T
+timewindowInformationPath timewindow_S.dat
+convolute true
+```
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.Operation fsc.properties
+```
+Rename the output file to ```staticCorrection_ScS.dat```
+
+
+# 5. Residual vector
+
+In folder ```filtered```, run
+
+```java
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```9``` (ObservedSyntheticDatasetMaker).
+Rename the output file to osdm.properties
+
+```
+components Z T
+timeCorrection true
+timewindowPath selectedTimewindow_ScS.dat
+staticCorrectionPath staticCorrection_ScS.dat
+correctMantle true
+mantleCorrectionPath mantleCorrectionPath.dat
+```
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.Operation osdm.properties
+```
+Rename the output files to ```waveform_ScS.dat``` and ```waveformID_ScS.dat```
+
+# 4. Partial derivatives
+
+```java
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```7``` (InformationFileMaker)
 
 - pointLocations.inf
 - station.inf
@@ -97,9 +217,21 @@ The ```threedPartial``` folder contains 4 folders with input files for computati
 ```bash
 cd BPcat
 mpirun -n 8 mpi-shbpcat < PREM_SH.inf
+mpirun -n 8 mpi-psvbpcat < PREM_PSV.inf
 ```
 
 ```bash
 cd FPinfo/031704A
 mpirun -n 4 mpi-shfp < PREM_SH.inf
+mpirun -n 4 mpi-psvfp < PREM_PSV.inf
 ```
+
+### Partial dataset
+
+```java
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```22``` (AtAMaker)
+Remove the output file to atam.properties
+
+
