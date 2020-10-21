@@ -226,12 +226,55 @@ mpirun -n 4 mpi-shfp < PREM_SH.inf
 mpirun -n 4 mpi-psvfp < PREM_PSV.inf
 ```
 
+### Unknown parameter file
+
+Create file ```perturbationLayer.inf``` by running
+```bash
+head -n 1 pointLocations.inf |sed "s/ /\n/g" | awk '{print $1,"50"}' > perturbationLayer.inf
+```
+
+To create an unknown parameter file for voxels of 1.25 degree width (longitude and latitude directions), run
+```bash
+java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint.inf perturbationLayer.inf 1.25
+```bash
+Rename the output file to ```unknowns.inf```
+
 ### Partial dataset
 
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
 When prompted to, enter ```22``` (AtAMaker)
-Remove the output file to atam.properties
+Rename the output file to atam.properties
 
+Create the file verticalMapping by running
+```bash
+awk '{print $1,$2,NR-1}' perturbationLayer.inf > verticalMapping.inf
+```
 
+Edit atam.properties:
+```
+nproc 8
+components Z T
+rootWaveformPath ../synthetic/filtered
+waveformIDPath waveformID.dat
+waveformPath waveform.dat
+correctionTypes S
+mode SH
+thetaInfo 0.01 110. 0.01
+sourceTimeFunction 2
+timewindowPath ../synthetic/filtered/selectedTimewindow_ScS.dat
+partialTypes MU LAMBDA
+unknownParameterPath unknowns.inf
+minFreq 0.005
+maxFreq 0.08
+filterNp 4
+backward false
+finalSamplingHz 1
+verticalMappingFile verticalMapping.inf
+```
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.Operation atam.properties
+```
