@@ -38,7 +38,7 @@ head -n 5 XY01.340A_TA.PB...SH.spc.txt <(java io.github.kensuke1984.kibrary.quic
 ```
 **Note**: There might be small differences, but they should be within ~10^-8 %
 
-# 2. Computation of synthetics
+# 3. Computation of synthetics
 
 ```bash
 java io.github.kensuke1984.kibrary.Property
@@ -159,7 +159,7 @@ java io.github.kensuke1984.kibrary.Operation osdm.properties
 ```
 Rename the output files to ```waveform_ScS.dat``` and ```waveformID_ScS.dat```
 
-# 4. Partial derivatives
+# 6. Partial derivatives
 
 ```java
 java io.github.kensuke1984.kibrary.Property
