@@ -104,14 +104,14 @@ java io.github.kensuke1984.kibrary.Operation fd.properties
 ```
 Rename the output folder to ```filtered```
 
-# 3. Time windows
+# 4. Time windows
 In folder ```filtered```, run
 
 ```bash
 java io.github.kensuke1984.kibrary.timewindow.addons.MakeWindowPcPandScS
 ```
 
-# 4. Static corrections
+# 5. Static corrections
 
 In folder ```filtered```, run
 
@@ -134,7 +134,7 @@ java io.github.kensuke1984.kibrary.Operation fsc.properties
 Rename the output file to ```staticCorrection_ScS.dat```
 
 
-# 5. Residual vector
+# 6. Residual vector
 
 In folder ```filtered```, run
 
@@ -159,7 +159,7 @@ java io.github.kensuke1984.kibrary.Operation osdm.properties
 ```
 Rename the output files to ```waveform_ScS.dat``` and ```waveformID_ScS.dat```
 
-# 6. Partial derivatives
+# 7. Partial derivatives
 
 ```java
 java io.github.kensuke1984.kibrary.Property
