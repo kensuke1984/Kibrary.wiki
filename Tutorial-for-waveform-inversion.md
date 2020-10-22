@@ -4,7 +4,8 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 # 1. Prerequisite
 - Check you have Java 8 installed on your system
 - Download the executable JAR file of kibrary (anselme branch) [here](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1)
-- Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
+- Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip), and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
+- Dowload [tish](https://www.dropbox.com/s/o3n8tlhy4ul4a6y/tish.zip?dl=1), [tipsv](https://www.dropbox.com/s/0w7d3zjociif6hl/tipsv.zip?dl=1), [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1), and [psvfp](https://www.dropbox.com/s/tfbaomexgxcgww7/psvfp.zip?dl=1)
 
 # 2. Pre-tests (optional but recommended)
 
@@ -111,6 +112,18 @@ In folder ```filtered```, run
 ```bash
 java io.github.kensuke1984.kibrary.timewindow.addons.MakeWindowPcPandScS
 ```
+This will create 6 time windows binary files
+- ```timewindow_P.dat``` used for computing static corrections for the PcP phase
+- ```timewindow_S.dat``` same, but for the ScS phase
+- ```timewindow_PcP.dat```, and ```timewindow_ScS.dat``` are not used in this tutorial
+- ```selectedTimewindow_PcP.dat``` contains selected windows for the PcP phase
+- ```selectedTimewindow_ScS.dat``` same, but for the ScS phase
+
+The time window are selected based on the following criteria:
+- (zero-lag) correlation coefficient > -0.5
+- variance < 2.5
+- 0.4 < amplitude ratio < 2.5
+- signal-to-noise ratio > 2
 
 # 5. Static corrections
 
@@ -120,19 +133,26 @@ In folder ```filtered```, run
 java io.github.kensuke1984.kibrary.Property
 ```
 When prompted to, enter ```6``` (FujiStaticCorrection).
-Rename the output file to fsc.properties
+Rename the output file to ```fsc.properties```
 
+To compute static corrections for the ScS phase, edit ```fsc.properties``` as follows:
 ```
 components Z T
 timewindowInformationPath timewindow_S.dat
 convolute true
 ```
 
-Run
+and run
 ```bash
 java io.github.kensuke1984.kibrary.Operation fsc.properties
 ```
 Rename the output file to ```staticCorrection_ScS.dat```
+
+Do the same for the PcP phase, changing
+```
+timewindowInformationPath timewindow_P.dat
+```
+in the ```fsc.properties``` file.
 
 
 # 6. Residual vector
