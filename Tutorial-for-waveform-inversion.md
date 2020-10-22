@@ -237,7 +237,7 @@ head -n 1 pointLocations.inf |sed "s/ /\n/g" | awk '{print $1,"50"}' > perturbat
 To create an unknown parameter file for voxels of 1.25 degree width (longitude and latitude directions) for partial types MU and LAMBDA, run
 ```bash
 java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint.inf perturbationLayer.inf 1.25 MU LAMBDA
-```bash
+```
 Rename the output file to ```unknowns.inf```
 
 ### Partial dataset
