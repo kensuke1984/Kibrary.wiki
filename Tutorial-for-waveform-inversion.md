@@ -234,9 +234,9 @@ Create file ```perturbationLayer.inf``` by running
 head -n 1 pointLocations.inf |sed "s/ /\n/g" | awk '{print $1,"50"}' > perturbationLayer.inf
 ```
 
-To create an unknown parameter file for voxels of 1.25 degree width (longitude and latitude directions), run
+To create an unknown parameter file for voxels of 1.25 degree width (longitude and latitude directions) for partial types MU and LAMBDA, run
 ```bash
-java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint.inf perturbationLayer.inf 1.25
+java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint.inf perturbationLayer.inf 1.25 MU LAMBDA
 ```bash
 Rename the output file to ```unknowns.inf```
 
@@ -281,7 +281,7 @@ java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
 Rename the output files to ```partial_ScS.dat``` and ```partialID_ScS.dat```.
 
-# 8. Visualize the kernels
+# 8. Visualizing the kernels
 
 Run
 ```
