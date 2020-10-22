@@ -294,7 +294,7 @@ rootWaveformPath ../synthetic/filtered
 waveformIDPath waveformID.dat
 waveformPath waveform.dat
 correctionTypes S
-mode SH
+mode BOTH
 thetaInfo 0.01 110. 0.01
 sourceTimeFunction 2
 timewindowPath ../synthetic/filtered/selectedTimewindow_ScS.dat
@@ -314,9 +314,15 @@ java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
 Rename the output files to ```partial_ScS.dat``` and ```partialID_ScS.dat```.
 
+Do the same for the PcP phase, replacing
+```
+timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
+```
+in ```atam.properties```
+
 # 8. Visualizing the kernels (Optional)
 
-Run
+To output ASCII files for the kernel for the ScS phase, run
 ```
 java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_ScS.dat
 ```
