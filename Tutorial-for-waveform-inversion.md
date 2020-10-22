@@ -13,7 +13,7 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 - create a conda environment ```tuto``` and install the following python packages by running
 ```bash
 conda create -n tuto
-conda install -n tuto numpy matplotlib cartopy
+conda install -n tuto numpy matplotlib cartopy -y
 ```
 
 # 2. Pre-tests (optional but recommended)
