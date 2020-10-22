@@ -278,3 +278,11 @@ Run
 ```bash
 java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
+Rename the output files to ```partial_ScS.dat``` and ```partialID_ScS.dat```.
+
+# 8. Visualize the kernels
+
+Run
+```
+java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_ScS.dat
+```
