@@ -4,7 +4,7 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 # 1. Prerequisite
 - Check you have Java 8 installed on your system
 - Download the executable JAR file of [Kibrary](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1), anselme branch
-- Dowload the executable JAR file of [TomoTool](https://www.dropbox.com/s/r6l2npi2vnry0xf/tomoTool.jar?dl=0)
+- Dowload the executable JAR file of [TomoTool](https://www.dropbox.com/s/r6l2npi2vnry0xf/tomoTool.jar?dl=1)
 - Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip), and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
 - Dowload [tish](https://www.dropbox.com/s/o3n8tlhy4ul4a6y/tish.zip?dl=1), [tipsv](https://www.dropbox.com/s/0w7d3zjociif6hl/tipsv.zip?dl=1), [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1), and [psvfp](https://www.dropbox.com/s/tfbaomexgxcgww7/psvfp.zip?dl=1)
 
