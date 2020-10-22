@@ -1,4 +1,5 @@
-**Note**: This tutorial use the "anselme" branch of the Kibrary project.
+**Note**: This tutorial use the "anselme" branch of the Kibrary project.<br>
+The data for this tutorial can be found in [Kibrary/tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) in the Kibrary project on Github, anselme branch.
 
 # 1. Prerequisite
 - Check you have Java 8 installed on your system
@@ -286,3 +287,5 @@ Run
 ```
 java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_ScS.dat
 ```
+
+This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make a .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. The movie can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES/kernel.mpg).
