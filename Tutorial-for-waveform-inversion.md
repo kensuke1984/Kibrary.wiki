@@ -321,7 +321,7 @@ Run
 java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_ScS.dat
 ```
 
-This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make a .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. The movie can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES/kernel.mpg).
+This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make an .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. Movies for PcP and ScS kernels can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES).
 
 # 9. Partial types other than LAMBDA and MU
 
