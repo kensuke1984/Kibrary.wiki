@@ -8,6 +8,14 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 - Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip), and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
 - Dowload [tish](https://www.dropbox.com/s/o3n8tlhy4ul4a6y/tish.zip?dl=1), [tipsv](https://www.dropbox.com/s/0w7d3zjociif6hl/tipsv.zip?dl=1), [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1), and [psvfp](https://www.dropbox.com/s/tfbaomexgxcgww7/psvfp.zip?dl=1)
 
+### Optional - for visualization
+- install [anaconda](https://www.anaconda.com/products/individual) (python 3)
+- create a conda environment ```tuto``` and install the following python packages by running
+```bash
+conda create -n tuto
+conda install -n tuto numpy matplotlib cartopy
+```
+
 # 2. Pre-tests (optional but recommended)
 
 ### SHBPCAT
