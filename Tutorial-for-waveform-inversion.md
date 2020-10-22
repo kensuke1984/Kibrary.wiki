@@ -9,11 +9,15 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 - Dowload [tish](https://www.dropbox.com/s/o3n8tlhy4ul4a6y/tish.zip?dl=1), [tipsv](https://www.dropbox.com/s/0w7d3zjociif6hl/tipsv.zip?dl=1), [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1), and [psvfp](https://www.dropbox.com/s/tfbaomexgxcgww7/psvfp.zip?dl=1)
 
 ### Optional - for visualization
-- install [anaconda](https://www.anaconda.com/products/individual) (python 3)
+- install [anaconda](https://www.anaconda.com/products/individual)
 - create a conda environment ```tuto``` and install the following python packages by running
 ```bash
-conda create -n tuto
+conda create -n tuto python=3.8
 conda install -n tuto numpy matplotlib cartopy -y
+```
+Before running the python scripts in this tutorial, activate the ```tuto``` environment using
+```
+conda activate tuto
 ```
 
 # 2. Pre-tests (optional but recommended)
