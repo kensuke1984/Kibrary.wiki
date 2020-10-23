@@ -399,6 +399,7 @@ cm0 1.
 cmH 1.
 cmV 0.
 ```
+*modelCovariance true* adds an a priori smoothness constraint to the model parameters using Gaussian smoothing. *cm0* controls the strength of the constraint (larger leads to a more constrained model), and *cmH* and *cmV* give the horizontal, and vertical correlation lengths (in degrees). For details, see eqs. (4) and (5) of [Borgeaud et al., (2017)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JB016924).
 
 Launch the inversion by running:
 ```
