@@ -323,20 +323,23 @@ maxFreq 0.08
 filterNp 4
 backward false
 finalSamplingHz 1
+resamplingRate 2
 verticalMappingFile verticalMapping.inf
 ```
+```resamplingRate 2``` will combine the voxels 4 by 4 (i.e., up-sample the voxels by 2 in the longitude and latitude direction), which results in voxels of size 2.5 by 2.5 degree. This is done to reduce the number of model parameters, and thus the computation time.
 
 Run
 ```bash
 java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
-Rename the output files to ```partial_ScS.dat``` and ```partialID_ScS.dat```.
+Rename the output files ```partial...``` and ```partialID...``` to ```partial_ScS.dat``` and ```partialID_ScS.dat```.<br>
+Rename the output files ```newUnknowns...``` to ```newUnknowns.inf```.
 
 Do the same for the PcP phase, replacing
 ```
 timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
 ```
-in ```atam.properties```
+in ```atam.properties```. Here you can ignore the ```newUnknowns...``` file.
 
 # 8. Visualizing the kernels (Optional)
 
@@ -368,9 +371,9 @@ java io.github.kensuke1984.kibrary.waveformdata.convert.LambdaMuToLambda2MuMu pa
 ```
 Rename the output files to ```partialID_PcP_MG.dat``` and ```partial_PcP_MG.dat```.
 
-The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```unknowns_MG.inf``` file by running:
+The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```newUnknowns_MG.inf``` file by running:
 ```bash
-cat unknowns.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_MG.inf
+cat newUnknowns.inf | sed s/LAMBDA/LAMBDA2MU/ > newUnknowns_MG.inf
 ```
 
 # 10. Inversion
@@ -388,7 +391,7 @@ waveformIDPath ../../synthetic/filtered/waveformID_ScS.dat
 waveformPath ../../synthetic/filtered/waveform_ScS.dat
 partialIDPath ../partialID_ScS_MG.dat
 partialPath ../partial_ScS_MG.dat
-unknownParameterListPath ../unknowns_MG.inf
+unknownParameterListPath ../newUnknowns_MG.inf
 stationInformationPath ../../station.inf
 inverseMethods CG
 modelCovariance true
