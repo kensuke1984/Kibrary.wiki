@@ -219,10 +219,7 @@ in ```osdm.properties```. Rename the output files to ```waveform_PcP.dat``` and 
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
-When prompted to, enter ```7``` (InformationFileMaker)
-
-- pointLocations.inf
-- station.inf
+When prompted to, enter ```7``` (InformationFileMaker).<br>
 
 Edit the file ```io.github.kensuke1984.kibrary.dsminformation.InformationFileMaker.properties``` as follows
 
