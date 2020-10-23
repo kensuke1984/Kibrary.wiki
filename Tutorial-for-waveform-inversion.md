@@ -352,9 +352,9 @@ This will create the folder ```KernelTemporalVisual``` with ASCII text files con
 
 # 9. Partial types other than LAMBDA and MU
 
-We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M* and *G*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br>
+We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M* and *G*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
 <img src="https://render.githubusercontent.com/render/math?math=C_{ijpq}=\lambda\delta_{ij}\delta_{pq}%2B\mu\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}\right)">
-<br><br>
+<br>
 <img src="https://render.githubusercontent.com/render/math?math=\qquad =M\delta_{ij}\delta_{pq}%2BG\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}-2\delta_{ij}\delta_{pq}\right)">
 <br><br>
 That is, the kernel for *LAMBDA* and *M* are identical, but the *LAMBDA* kernel is subtracted from the *MU* kernel to obtain the *G* kernel. This makes the *M* kernel sensitive only to P-velocity, and the *G* kernel only sensitive to the S-velocity, reducing trade-off between model parameters.
