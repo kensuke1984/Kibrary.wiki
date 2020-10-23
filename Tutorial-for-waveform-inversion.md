@@ -159,14 +159,27 @@ and run
 ```bash
 java io.github.kensuke1984.kibrary.Operation fsc.properties
 ```
-Rename the output file to ```staticCorrection_ScS.dat```
+Rename the output file to ```staticCorrection_S.dat```.<br>
 
-Do the same for the PcP phase, changing
+Do the same for the PcP phase, replacing
 ```
 timewindowInformationPath timewindow_P.dat
 ```
-in the ```fsc.properties``` file.
+in the ```fsc.properties``` file. Rename the output file to ```staticCorrection_P.dat```
 
+# 6. Mantle corrections
+Corrections for the 3-D mantle above D" (the target region) are computed using [TomoTool](https://github.com/afeborgeaud/TomoTool). To compute corrections for PcP-P differential travel times for the SEMUCB-WM1 model (French and Romanowicz, 2014), run
+
+```bash
+java raytheory.ComputeCorrection selectedTimewindow_PcP.dat semucb pcp
+```
+This creates a binary correction file ```mantleCorrection_P-PcP.dat``` with the same structure as the one computed using ```FujiStaticCorrection``` (section 5)<br>
+
+For ScS-S differential travel times, run
+```bash
+java raytheory.ComputeCorrection selectedTimewindow_ScS.dat semucb scs
+```
+This creates the file ```mantleCorrection_S-ScS.dat```.
 
 # 6. Residual vector
 
@@ -182,16 +195,24 @@ Rename the output file to osdm.properties
 components Z T
 timeCorrection true
 timewindowPath selectedTimewindow_ScS.dat
-staticCorrectionPath staticCorrection_ScS.dat
+staticCorrectionPath staticCorrection_S.dat
 correctMantle true
-mantleCorrectionPath mantleCorrectionPath.dat
+mantleCorrectionPath mantleCorrection_S-ScS.dat
 ```
 
 Run
 ```bash
 java io.github.kensuke1984.kibrary.Operation osdm.properties
 ```
-Rename the output files to ```waveform_ScS.dat``` and ```waveformID_ScS.dat```
+Rename the output files to ```waveform_ScS.dat``` and ```waveformID_ScS.dat```<br>
+
+Do the same for the PcP phase, replacing
+```
+timewindowPath selectedTimewindow_ScS.dat
+staticCorrectionPath staticCorrection_P.dat
+mantleCorrectionPath mantleCorrection_P-PcP.dat
+```
+in ```osdm.properties```. Rename the output files to ```waveform_PcP.dat``` and ```waveformID_PcP.dat```.
 
 # 7. Partial derivatives
 
@@ -330,6 +351,18 @@ java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_
 This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make an .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. Movies for PcP and ScS kernels can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES).
 
 # 9. Partial types other than LAMBDA and MU
+
+We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M* and *G*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br>
+<img src="https://render.githubusercontent.com/render/math?math=C_{ijpq}=\lambda\delta_{ij}\delta_{pq}%2B\mu\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}\right)">
+<br>
+<img src="https://render.githubusercontent.com/render/math?math=\qquad =M\delta_{ij}\delta_{pq}%2BG\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}-2\delta_{ij}\delta_{pq}\right)">
+<br>
+That is, the kernel for *LAMBDA* and *M* are identical, but the *LAMBDA* kernel is subtracted from the *MU* kernel to obtain the *G* kernel. This makes the *M* kernel sensitive only to P-velocity, and the *G* kernel only sensitive to the S-velocity, reducing trade-off between model parameters.
+
+To compute the kernels for *M* and *G*, run
+```
+
+```
 
 
 # 10. Inversion
