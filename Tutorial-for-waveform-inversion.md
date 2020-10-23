@@ -350,22 +350,60 @@ java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_
 
 This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make an .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. Movies for PcP and ScS kernels can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES).
 
-# 9. Partial types other than LAMBDA and MU
+# 9. Convert partials from LAMBDA and MU to (LAMBDA+2MU) and MU
 
-We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M* and *G*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
+We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M=LAMBDA+2MU* and *G=MU*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
 <img src="https://render.githubusercontent.com/render/math?math=C_{ijpq}=\lambda\delta_{ij}\delta_{pq}%2B\mu\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}\right)">
 <br>
 <img src="https://render.githubusercontent.com/render/math?math=\qquad =M\delta_{ij}\delta_{pq}%2BG\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}-2\delta_{ij}\delta_{pq}\right)">
 <br><br>
 That is, the kernels for *LAMBDA* and *M* are identical, but the *LAMBDA* kernel is subtracted from the *MU* kernel to obtain the *G* kernel. This makes the *M* kernel sensitive only to P-velocity, and the *G* kernel only sensitive to the S-velocity, reducing trade-off between model parameters.
 
-To compute the kernels for *M* and *G*, run
+To compute the kernels for *M* and *G* for the ScS phase, run
 ```
-
+java io.github.kensuke1984.kibrary.waveformdata.convert.LambdaMuToLambda2MuMu partialID_ScS.dat partial_ScS.dat
 ```
+Rename the output files to ```partialID_ScS_MG.dat``` and ```partial_ScS_MG.dat```.<br>
 
+For the PcP phase, run
+```
+java io.github.kensuke1984.kibrary.waveformdata.convert.LambdaMuToLambda2MuMu partialID_PcP.dat partial_PcP.dat
+```
+Rename the output files to ```partialID_PcP_MG.dat``` and ```partial_PcP_MG.dat```.
+
+The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```unknowns_MG.inf``` file by running:
+```bash
+cat unknowns.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_MG.inf
+```
 
 # 10. Inversion
 
+Create the folder ```inversion``` (in ```threedPartial```). Run
+```java
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```8``` (LetMeInvert).
+Rename the output file to ```lmi.properties```.<br>
+
+Edit ```lmi.properties``` as follows:
+```
+waveformIDPath ../../synthetic/filtered/waveformID_ScS.dat
+waveformPath ../../synthetic/filtered/waveform_ScS.dat
+partialIDPath ../partialID_ScS_MG.dat
+partialPath ../partial_ScS_MG.dat
+unknownParameterListPath ../unknowns_MG.inf
+stationInformationPath ../../station.inf
+inverseMethods CG
+modelCovariance true
+cm0 1.
+cmH 1.
+cmV 0.
+```
+
+Launch the inversion by running:
+```
+java io.github.kensuke1984.kibrary.Operation lmi.properties
+```
+Rename the output folder to ```lmi```.
 
 # Visualizing the results of the inversion
