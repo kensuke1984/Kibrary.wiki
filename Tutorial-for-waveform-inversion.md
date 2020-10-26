@@ -343,17 +343,15 @@ maxFreq 0.08
 filterNp 4
 backward false
 finalSamplingHz 1
-resamplingRate 2
+resamplingRate 1
 verticalMappingFile verticalMapping.inf
 ```
-```resamplingRate 2``` will combine the voxels 4 by 4 (i.e., up-sample the voxels by 2 in the longitude and latitude direction), which results in voxels of size 2.5 by 2.5 degree. This is done to reduce the number of model parameters, and thus the computation time.
 
 Run
 ```bash
 java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
 Rename the output files ```partial...``` and ```partialID...``` to ```partial_ScS.dat``` and ```partialID_ScS.dat```.<br>
-Rename the output files ```newUnknowns...``` to ```newUnknowns.inf```.
 
 Do the same for the PcP phase, replacing
 ```
