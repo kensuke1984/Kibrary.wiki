@@ -1,4 +1,4 @@
-**Note**: This tutorial use the "anselme" branch of the Kibrary project.<br>
+**Note**: This tutorial uses the "anselme" branch of the Kibrary project.<br>
 The data, property files (.properties), and scripts for this tutorial can be found in [Kibrary/tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) in the Kibrary project on Github, anselme branch.
 
 # 1. Prerequisite
