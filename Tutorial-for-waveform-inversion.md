@@ -216,6 +216,7 @@ in ```osdm.properties```. Rename the output files to ```waveform_PcP.dat``` and 
 
 # 7. Partial derivatives
 
+### Voxel mesh
 We first define the mesh of voxels (3-D pixels) to parametrize the target region in the inversion model.
 - ```horizontalPoints_5deg.inf```: each line gives the latitude and longitude (in degree) of the center of a 5 by 5 degree pixel at the Earth's surface
 - ```radii.inf```: each line gives the radius of the center of a depth layer
@@ -243,8 +244,18 @@ This creates the files
 - ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newParamaters_sampled3.inf``` to ```unknowns_5deg.inf```
 - ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newParamaters_sampled3.inf``` to ```newParamaters_sampled2.inf```
 
+To re-include LAMBDA, run 
+```bash
+cat newParamaters_sampled2.inf | sed s/MU/LAMBDA/ > newParamaters_MU_LAMBDA_sampled2.inf; cat newParamaters_sampled2.inf >> newParamaters_MU_LAMBDA_sampled2.inf
+cat newParamaters_sampled3.inf | sed s/MU/LAMBDA/ > newParamaters_MU_LAMBDA_sampled3.inf; cat newParamaters_sampled3.inf >> newParamaters_MU_LAMBDA_sampled3.inf
+```
 
+Creates the file ```pointLocations_1.25deg.inf``` by running:
+```bash
+awk '{printf "%s ", $1}' radii.inf > tmp; echo "" >> tmp; cat newParamaters_sampled3.inf|grep 3505.0 |awk '{print $2,$3}' >> tmp; mv tmp pointLocations_1.25deg.inf
+```
 
+### DSM information files
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
@@ -253,19 +264,12 @@ When prompted to, enter ```7``` (InformationFileMaker).<br>
 Edit the file ```io.github.kensuke1984.kibrary.dsminformation.InformationFileMaker.properties``` as follows
 
 ```bash
+locationsPath pointLocations_1.25deg.inf
+stationInformationPath station.inf
+np 512
+tlen 3276.8
 catalogue True
 thetaRange 0.01 110 0.01
-```
-
-### pointLocations.inf
-Create the file ```pointLocations.inf```. The first line gives the radii (in km) of the voxels. The remaining lines give the latitude and longitude (in degree) of the voxels. The first 5 lines are:
-
-```bash
-3505 3555 3605 3655 3705 3755 3805 3855
-3.125 -109.375
-3.125 -108.125
-4.375 -109.375
-4.375 -108.125
 ```
 
 ### station.inf
@@ -284,7 +288,7 @@ ICQ CN 49.5217 -67.2719
 A04 XN 59.9811 -122.9164
 ```
 
-### threedPartial
+### threedPartial folder
 Run
 ```bash
 java io.github.kensuke1984.kibrary.Operation ifm.properties
@@ -292,7 +296,7 @@ java io.github.kensuke1984.kibrary.Operation ifm.properties
 
 The ```threedPartial``` folder contains 4 folders with input files for computation of partial derivatives using DSM:
 - BPcat: for catalog of backward-propagated wavefield using [shbpcat](https://github.com/afeborgeaud/shbpcat) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat)
-- FPinfo: for the forward-propagated wavefield using [shfp]() and [psvfp]()
+- FPinfo: for the forward-propagated wavefield using [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1) and [psvfp](https://www.dropbox.com/s/9ry15uooueqgtl4/psvfp.zip?dl=1)
 - FPcat and BPinfo: not used in this tutorial
 
 ```bash
@@ -303,22 +307,9 @@ mpirun -n 8 mpi-psvbpcat < PREM_PSV.inf
 
 ```bash
 cd FPinfo/031704A
-mpirun -n 4 mpi-shfp < PREM_SH.inf
-mpirun -n 4 mpi-psvfp < PREM_PSV.inf
+mpirun -n 8 mpi-shfp < PREM_SH.inf
+mpirun -n 8 mpi-psvfp < PREM_PSV.inf
 ```
-
-### Unknown parameter file
-
-Create file ```perturbationLayer.inf``` by running
-```bash
-head -n 1 pointLocations.inf |sed "s/ /\n/g" | awk '{print $1,"50"}' > perturbationLayer.inf
-```
-
-To create an unknown parameter file for voxels of 1.25 degree width (longitude and latitude directions) for partial types MU and LAMBDA, run
-```bash
-java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint.inf perturbationLayer.inf 1.25 MU LAMBDA
-```
-Rename the output file to ```unknowns.inf```
 
 ### Partial dataset
 
@@ -405,7 +396,20 @@ The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ``
 cat newUnknowns.inf | sed s/LAMBDA/LAMBDA2MU/ > newUnknowns_MG.inf
 ```
 
-# 10. Inversion
+# 10. Integrate the partials to a coarser mesh (2.5 by 2.5 degree) for inversion
+
+Run
+```bash
+java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS_MG.dat partial_ScS_MG.dat unknowns_MG.inf ../horizontalMapping_sampled32.inf
+```
+Rename the output files to ```partialID_ScS_MG_2.5deg.dat``` and ```partial_ScS_MG_2.5deg.dat```.<br>
+
+Create the file ```unknowns_MG_2.5deg.inf``` by running
+```bash
+cat ../newParamaters_MU_LAMBDA_sampled2.inf |sed s/LAMBDA/LAMBDA2MU/ > unknowns_MG_2.5deg.inf
+```
+
+# 11. Inversion
 
 Create the folder ```inversion``` (in ```threedPartial```). Run
 ```java
@@ -418,9 +422,9 @@ Edit ```lmi.properties``` as follows:
 ```
 waveformIDPath ../../synthetic/filtered/waveformID_ScS.dat
 waveformPath ../../synthetic/filtered/waveform_ScS.dat
-partialIDPath ../partialID_ScS_MG.dat
-partialPath ../partial_ScS_MG.dat
-unknownParameterListPath ../newUnknowns_MG.inf
+partialIDPath ../partialID_ScS_MG_2.5deg.dat
+partialPath ../partial_ScS_MG_2.5deg.dat
+unknownParameterListPath ../unknowns_MG_2.5deg.inf
 stationInformationPath ../../station.inf
 inverseMethods CG
 modelCovariance true
