@@ -438,4 +438,4 @@ java io.github.kensuke1984.kibrary.Operation lmi.properties
 ```
 Rename the output folder to ```lmi```.
 
-# Visualizing the results of the inversion
+# 12. Visualizing the results of the inversion
