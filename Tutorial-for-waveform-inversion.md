@@ -216,6 +216,35 @@ in ```osdm.properties```. Rename the output files to ```waveform_PcP.dat``` and 
 
 # 7. Partial derivatives
 
+We first define the mesh of voxels (3-D pixels) to parametrize the target region in the inversion model.
+- ```horizontalPoints_5deg.inf```: each line gives the latitude and longitude (in degree) of the center of a 5 by 5 degree pixel at the Earth's surface
+- ```radii.inf```: each line gives the radius of the center of a depth layer
+
+Create the files ```perturbationPoint_5deg.inf``` and ```perturbationLayer.inf``` by running:
+```bash
+while read p; do while read r; do echo "$p $r" >> perturbationPoint_5deg.inf; done < radii.inf; done < horizontalPoints_5deg.inf
+awk '{print $1,"50"}' radii.inf > perturbationLayer.inf
+```
+
+To create the unknown parameter file (i.e. model parameters) for the mesh ```perturbationPoint_5deg.inf``` for partial types MU and LAMBDA, run:
+```bash
+java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint_5deg.inf perturbationLayer.inf 5 MU LAMBDA
+```
+Rename the output file ```unknowns...``` to ```unknowns_5deg.inf```
+
+In order to achieve higher accuracy, we define a new finer mesh on which the partials will be computed, and then integrated to the coarser mesh. To make the finer mesh, run
+```bash
+java io.github.kensuke1984.kibrary.inversion.addons.ResampleGrid unknowns_5deg.inf
+```
+This creates the files
+- ```newParamaters_sampled2.inf```: unknown parameter file with voxel size of 2.5 by 2.5 degree
+- ```newParamaters_sampled3.inf```: same, but with voxel size of 1.25 by 1.25 degree
+- ```horizontalMapping_sampled2.inf```: file that maps voxels from ```newParamaters_sampled2.inf``` to ```unknowns_5deg.inf```
+- ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newParamaters_sampled3.inf``` to ```unknowns_5deg.inf```
+- ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newParamaters_sampled3.inf``` to ```newParamaters_sampled2.inf```
+
+
+
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
