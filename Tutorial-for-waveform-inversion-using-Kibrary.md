@@ -238,22 +238,23 @@ In order to achieve higher accuracy, we define a new finer mesh on which the par
 java io.github.kensuke1984.kibrary.inversion.addons.ResampleGrid unknowns_5deg.inf
 ```
 This creates the files
-- ```newParamaters_sampled2.inf```: unknown parameter file with voxel size of 2.5 by 2.5 degree
-- ```newParamaters_sampled3.inf```: same, but with voxel size of 1.25 by 1.25 degree
-- ```horizontalMapping_sampled2.inf```: file that maps voxels from ```newParamaters_sampled2.inf``` to ```unknowns_5deg.inf```
-- ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newParamaters_sampled3.inf``` to ```unknowns_5deg.inf```
-- ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newParamaters_sampled3.inf``` to ```newParamaters_sampled2.inf```
+- ```newHorizontalPoints_sampled2.inf``: horizontal point file with voxel size of 2.5 by 2.5 degree
+- ```newHorizontalPoints_sampled3.inf```: same, but with voxel size of 1.25 by 1.25 degree
+- ```horizontalMapping_sampled2.inf```: file that maps voxels from ```newHorizontalPoints_sampled2.inf```` to ```horizontalPoints_5deg.inf```
+- ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newHorizontalPoints_sampled3.inf```` to ```horizontalPoints_5deg.inf```
+- ```horizontalMapping_sampled3.inf```: file that maps voxels from ```newHorizontalPoints_sampled3.inf```` to ```newHorizontalPoints_sampled2.inf````
 
-To re-include LAMBDA, run 
+Creates the file ```pointLocations_1.25deg.inf``` and ```perturbationPoint_1.25deg.inf``` by running:
 ```bash
-cat newParamaters_sampled2.inf | sed s/MU/LAMBDA/ > newParamaters_MU_LAMBDA_sampled2.inf; cat newParamaters_sampled2.inf >> newParamaters_MU_LAMBDA_sampled2.inf
-cat newParamaters_sampled3.inf | sed s/MU/LAMBDA/ > newParamaters_MU_LAMBDA_sampled3.inf; cat newParamaters_sampled3.inf >> newParamaters_MU_LAMBDA_sampled3.inf
+awk '{printf "%s ", $1}' radii.inf > tmp; echo "" >> tmp; cat newHorizontalPoints_sampled3.inf >> tmp; mv tmp pointLocations_1.25deg.inf
+while read p; do while read r; do echo "$p $r" >> perturbationPoint_1.25deg.inf; done < radii.inf; done < newHorizontalPoints_sampled3.inf
 ```
 
-Creates the file ```pointLocations_1.25deg.inf``` by running:
+Create the new unknown parameter file for the 1.25 degree mesh ```perturbationPoint_1.25deg.inf``` by running:
 ```bash
-awk '{printf "%s ", $1}' radii.inf > tmp; echo "" >> tmp; cat newParamaters_sampled3.inf|grep 3505.0 |awk '{print $2,$3}' >> tmp; mv tmp pointLocations_1.25deg.inf
+java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint_1.25deg.inf perturbationLayer.inf 1.25 MU LAMBDA
 ```
+Rename the output file ```unknowns...``` to ```unknowns_1.25deg.inf```
 
 ### DSM information files
 ```java
@@ -321,7 +322,7 @@ Rename the output file to atam.properties
 
 Create the file ```verticalMapping.inf``` by running
 ```bash
-awk '{print $1,$2,NR-1}' perturbationLayer.inf > verticalMapping.inf
+awk '{print $1,$2,NR-1}' ../perturbationLayer.inf > verticalMapping.inf
 ```
 
 Edit ```atam.properties``` as follows:
@@ -337,7 +338,7 @@ thetaInfo 0.01 110. 0.01
 sourceTimeFunction 2
 timewindowPath ../synthetic/filtered/selectedTimewindow_ScS.dat
 partialTypes MU LAMBDA
-unknownParameterPath unknowns.inf
+unknownParameterPath ../unknowns_1.25deg.inf
 minFreq 0.005
 maxFreq 0.08
 filterNp 4
@@ -389,22 +390,22 @@ java io.github.kensuke1984.kibrary.waveformdata.convert.LambdaMuToLambda2MuMu pa
 ```
 Rename the output files to ```partialID_PcP_MG.dat``` and ```partial_PcP_MG.dat```.
 
-The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```newUnknowns_MG.inf``` file by running:
+The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```unknowns_1.25deg_MG.inf``` file by running:
 ```bash
-cat newUnknowns.inf | sed s/LAMBDA/LAMBDA2MU/ > newUnknowns_MG.inf
+cat ../unknowns_1.25deg.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_1.25deg_MG.inf
 ```
 
 # 10. Integrate the partials to a coarser mesh (2.5 by 2.5 degree) for inversion
 
 Voxels of size 1.25 by 1.25 degrees result in too many model parameters to be handled in the inversion (i.e., to compute the AtA matrix). In order to reduce the number of model parameters, we integrate the mesh into a coarser mesh with voxels of size 2.5 by 2.5 degree. To integrate the partials for the ScS phase, run:
 ```bash
-java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS_MG.dat partial_ScS_MG.dat unknowns_MG.inf ../horizontalMapping_sampled32.inf
+java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS_MG.dat partial_ScS_MG.dat unknowns_1.25deg_MG.inf ../horizontalMapping_sampled32.inf
 ```
 Rename the output files to ```partialID_ScS_MG_2.5deg.dat``` and ```partial_ScS_MG_2.5deg.dat```.<br>
 
 For the PcP phase, run:
 ```bash
-java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_PcP_MG.dat partial_PcP_MG.dat unknowns_MG.inf ../horizontalMapping_sampled32.inf
+java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_PcP_MG.dat partial_PcP_MG.dat unknowns_1.25deg_MG.inf ../horizontalMapping_sampled32.inf
 ```
 Rename the output files to ```partialID_PcP_MG_2.5deg.dat``` and ```partial_PcP_MG_2.5deg.dat```.<br>
 
