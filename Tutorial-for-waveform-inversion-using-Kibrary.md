@@ -181,7 +181,7 @@ java raytheory.ComputeCorrection selectedTimewindow_ScS.dat semucb scs
 ```
 This creates the file ```mantleCorrection_S-ScS.dat```.
 
-# 6. Residual vector
+# 7. Residual vector
 
 In folder ```filtered```, run
 
@@ -214,7 +214,7 @@ mantleCorrectionPath mantleCorrection_P-PcP.dat
 ```
 in ```osdm.properties```. Rename the output files to ```waveform_PcP.dat``` and ```waveformID_PcP.dat```.
 
-# 7. Partial derivatives
+# 8. Partial derivatives
 
 ### Voxel mesh
 We first define the mesh of voxels (3-D pixels) to parametrize the target region in the inversion model.
@@ -370,7 +370,7 @@ timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
 ```
 in ```atam.properties```. Here you can ignore the ```newUnknowns...``` file.
 
-# 8. Visualizing the kernels (Optional)
+# 9. Visualizing the kernels (Optional)
 
 To output ASCII files for the kernel for the ScS phase, run
 ```
@@ -379,7 +379,7 @@ java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_
 
 This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make an .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. Movies for PcP and ScS kernels can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES).
 
-# 9. Integrate the partials to a coarser mesh (2.5 by 2.5 degree)
+# 10. Integrate the partials to a coarser mesh (2.5 by 2.5 degree)
 
 Voxels of size 1.25 by 1.25 degrees result in too many model parameters to be handled in the inversion (i.e., to compute the AtA matrix). In order to reduce the number of model parameters, we integrate the mesh into a coarser mesh with voxels of size 2.5 by 2.5 degree. To integrate the partials for the ScS phase, run:
 ```bash
@@ -393,7 +393,7 @@ java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partial
 ```
 Rename the output files to ```partialID_PcP_2.5deg.dat``` and ```partial_PcP_2.5deg.dat```.<br>
 
-# 10. Convert partials from LAMBDA and MU to (LAMBDA+2MU) and MU
+# 11. Convert partials from LAMBDA and MU to (LAMBDA+2MU) and MU
 
 We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M=LAMBDA+2MU* and *G=MU*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
 <img src="https://render.githubusercontent.com/render/math?math=C_{ijpq}=\lambda\delta_{ij}\delta_{pq}%2B\mu\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}\right)">
@@ -419,7 +419,7 @@ The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ``
 cat ../unknowns_2.5deg.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_2.5deg_MG.inf
 ```
 
-# 11. Inversion
+# 12. Inversion
 
 Create the folder ```inversion``` (in ```threedPartial```). In folder ```inversion```, run:
 ```java
@@ -465,4 +465,4 @@ java io.github.kensuke1984.kibrary.Operation lmi.properties
 ```
 Rename the output folder to ```lmi_PcP```.
 
-# 12. Visualizing the results of the inversion
+# 13. Visualizing the results of the inversion
