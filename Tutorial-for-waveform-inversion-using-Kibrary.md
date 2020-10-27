@@ -396,20 +396,26 @@ cat newUnknowns.inf | sed s/LAMBDA/LAMBDA2MU/ > newUnknowns_MG.inf
 
 # 10. Integrate the partials to a coarser mesh (2.5 by 2.5 degree) for inversion
 
-Run
+Voxels of size 1.25 by 1.25 degrees result in too many model parameters to be handled in the inversion (i.e., to compute the AtA matrix). In order to reduce the number of model parameters, we integrate the mesh into a coarser mesh with voxels of size 2.5 by 2.5 degree. To integrate the partials for the ScS phase, run:
 ```bash
 java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS_MG.dat partial_ScS_MG.dat unknowns_MG.inf ../horizontalMapping_sampled32.inf
 ```
 Rename the output files to ```partialID_ScS_MG_2.5deg.dat``` and ```partial_ScS_MG_2.5deg.dat```.<br>
 
-Create the file ```unknowns_MG_2.5deg.inf``` by running
+For the PcP phase, run:
+```bash
+java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_PcP_MG.dat partial_PcP_MG.dat unknowns_MG.inf ../horizontalMapping_sampled32.inf
+```
+Rename the output files to ```partialID_PcP_MG_2.5deg.dat``` and ```partial_PcP_MG_2.5deg.dat```.<br>
+
+Create the new unknown parameter file ```unknowns_MG_2.5deg.inf``` by running
 ```bash
 cat ../newParamaters_MU_LAMBDA_sampled2.inf |sed s/LAMBDA/LAMBDA2MU/ > unknowns_MG_2.5deg.inf
 ```
 
 # 11. Inversion
 
-Create the folder ```inversion``` (in ```threedPartial```). Run
+Create the folder ```inversion``` (in ```threedPartial```). In folder ```inversion```, run:
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
@@ -430,12 +436,27 @@ cm0 1.
 cmH 1.
 cmV 0.
 ```
-```modelCovariance true``` adds an a priori smoothness constraint to the model parameters using Gaussian smoothing. ```cm0``` controls the strength of the constraint (larger leads to a more constrained model), and ```cmH``` and ```cmV``` give the horizontal, and vertical correlation lengths (in degrees). For details, see eqs. (4) and (5) of [Borgeaud et al. (2017)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JB016924).
+```modelCovariance true``` adds an a priori smoothness constraint to the model parameters using Gaussian smoothing. ```cm0``` controls the strength of the constraint (larger leads to a more constrained model), and ```cmH``` and ```cmV``` give the horizontal, and vertical correlation lengths (in degrees). For details, see eqs. (4) and (5) of [Borgeaud et al. (2017)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JB016924).<br>
 
 Launch the inversion by running:
 ```
 java io.github.kensuke1984.kibrary.Operation lmi.properties
 ```
-Rename the output folder to ```lmi```.
+Rename the output folder to ```lmi_ScS```.
+
+Do the same for the PcP phase, replacing:
+```
+waveformIDPath ../../synthetic/filtered/waveformID_PcP.dat
+waveformPath ../../synthetic/filtered/waveform_PcP.dat
+partialIDPath ../partialID_PcP_MG_2.5deg.dat
+partialPath ../partial_PcP_MG_2.5deg.dat
+```
+in ```lmi.properties```. <br>
+
+Launch the inversion by running:
+```
+java io.github.kensuke1984.kibrary.Operation lmi.properties
+```
+Rename the output folder to ```lmi_PcP```.
 
 # 12. Visualizing the results of the inversion
