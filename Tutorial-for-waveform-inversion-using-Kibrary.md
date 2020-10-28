@@ -439,10 +439,10 @@ stationInformationPath ../../station.inf
 inverseMethods CG
 modelCovariance true
 cm0 1.
-cmH 1.
+cmH 1.5
 cmV 0.
 ```
-```modelCovariance true``` adds an a priori smoothness constraint to the model parameters using Gaussian smoothing. ```cm0``` controls the strength of the constraint (larger leads to a more constrained model), and ```cmH``` and ```cmV``` give the horizontal, and vertical correlation lengths (in degrees). For details, see eqs. (4) and (5) of [Borgeaud et al. (2017)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JB016924).<br>
+```modelCovariance true``` adds an a priori smoothness constraint to the model parameters using Gaussian smoothing. ```cm0``` controls the strength of the constraint (larger leads to a more constrained model), and ```cmH``` and ```cmV``` give the horizontal, and vertical correlation lengths (in degrees). Note that we set ```cmV 0``` (i.e., no vertical smoothness constraints) because we use 50 km thick layers, which are thick enough to be completely resolved. You will have to play with values for ```cm0``` and ```cmH``` to find suitable regularization parameters for your dataset. For details on the definition of ```cm0``` and ```cmH```, see eqs. (4) and (5) of [Borgeaud et al. (2017)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018JB016924).<br>
 
 Launch the inversion by running:
 ```
