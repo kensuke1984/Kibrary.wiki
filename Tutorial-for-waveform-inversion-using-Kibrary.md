@@ -7,6 +7,7 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 - Dowload the executable JAR file of [TomoTool](https://www.dropbox.com/s/r6l2npi2vnry0xf/tomoTool.jar?dl=1)
 - Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip), and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
 - Dowload [tish](https://www.dropbox.com/s/o3n8tlhy4ul4a6y/tish.zip?dl=1), [tipsv](https://www.dropbox.com/s/0w7d3zjociif6hl/tipsv.zip?dl=1), [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1), and [psvfp](https://www.dropbox.com/s/tfbaomexgxcgww7/psvfp.zip?dl=1)
+- Download the seismic data (SAC files for event 031704A) [here](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial/031704A) (or from the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder). Create the folder ```tutorial_inversion```, and move the data folder ```031704A``` you just downloaded to ```tutorial_inversion```. ```tutorial_inversion``` is the root folder for this tutorial.
 
 ### Optional - for visualization
 - Install [anaconda](https://www.anaconda.com/products/individual)
@@ -55,6 +56,7 @@ head -n 5 XY01.340A_TA.PB...SH.spc.txt <(java io.github.kensuke1984.kibrary.quic
 
 # 3. Computation of synthetics
 
+In folder ```tutorial_inversion```, run:
 ```bash
 java io.github.kensuke1984.kibrary.Property
 ```
