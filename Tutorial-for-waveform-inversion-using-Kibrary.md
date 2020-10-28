@@ -128,15 +128,17 @@ java io.github.kensuke1984.kibrary.timewindow.addons.MakeWindowPcPandScS
 This will create 6 time windows binary files
 - ```timewindow_P.dat``` used for computing static corrections for the PcP phase
 - ```timewindow_S.dat``` same, but for the ScS phase
-- ```timewindow_PcP.dat```, and ```timewindow_ScS.dat``` are not used in this tutorial
 - ```selectedTimewindow_PcP.dat``` contains selected windows for the PcP phase
 - ```selectedTimewindow_ScS.dat``` same, but for the ScS phase
+- ```timewindow_PcP.dat``` and ```timewindow_ScS.dat``` contain windows before selection, and are not used in this tutorial
 
 The time window are selected based on the following criteria:
 - (zero-lag) correlation coefficient > -0.5
 - variance < 2.5
 - 0.4 < amplitude ratio < 2.5
 - signal-to-noise ratio > 2
+
+Currently, these criteria are hard-coded. Alternatively, you can use ```timewindow_PcP.dat``` and ```timewindow_ScS.dat``` together with ```io.github.kensuke1984.kibrary.selection.DataSelection```.
 
 # 5. Static corrections
 
