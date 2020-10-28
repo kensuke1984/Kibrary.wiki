@@ -172,7 +172,7 @@ timewindowInformationPath timewindow_P.dat
 in the ```fsc.properties``` file. Rename the output file to ```staticCorrection_P.dat```
 
 # 6. Mantle corrections
-Corrections for the 3-D mantle above D" (the target region) are computed using [TomoTool](https://github.com/afeborgeaud/TomoTool). To compute corrections for PcP-P differential travel times for the SEMUCB-WM1 model (French and Romanowicz, 2014), run
+Corrections for the 3-D mantle above D" (the target region) are computed using [TomoTool](https://github.com/afeborgeaud/TomoTool). To compute corrections for PcP-P differential travel times for the SEMUCB-WM1 model (French and Romanowicz, 2014), in folder ```filtered```, run
 
 ```bash
 java raytheory.ComputeCorrection selectedTimewindow_PcP.dat semucb pcp
@@ -221,11 +221,11 @@ in ```osdm.properties```. Rename the output files to ```waveform_PcP.dat``` and 
 # 8. Partial derivatives
 
 ### Voxel mesh
-We first define the mesh of voxels (3-D pixels) to parametrize the target region in the inversion model.
+We first define the mesh of voxels (3-D pixels) to parametrize the target region in the inversion model. Download the files ```horizontalPoints_5deg.inf``` and ```radii.inf``` from the [tutorial/INF_FILES](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial/INF_FILES) folder into the ```tutorial_inversion``` folder:
 - ```horizontalPoints_5deg.inf```: each line gives the latitude and longitude (in degree) of the center of a 5 by 5 degree pixel at the Earth's surface
 - ```radii.inf```: each line gives the radius of the center of a depth layer
 
-Create the files ```perturbationPoint_5deg.inf``` and ```perturbationLayer.inf``` by running:
+In ```tutorial_inversion```, create the files ```perturbationPoint_5deg.inf``` and ```perturbationLayer.inf``` by running:
 ```bash
 while read p; do while read r; do echo "$p $r" >> perturbationPoint_5deg.inf; done < radii.inf; done < horizontalPoints_5deg.inf
 awk '{print $1,"50"}' radii.inf > perturbationLayer.inf
@@ -237,7 +237,7 @@ java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile per
 ```
 Rename the output file ```unknowns...``` to ```unknowns_5deg.inf```
 
-In order to achieve higher accuracy, we define a new finer mesh on which the partials will be computed, and then integrated to the coarser mesh. To make the finer mesh, run
+In order to achieve higher accuracy, we define a new finer mesh (1.25 by 1.25 degree) on which the partials will be computed, and then later integrated to a coarser mesh (2.5 by 2.5 degree). To make the finer mesh, run
 ```bash
 java io.github.kensuke1984.kibrary.inversion.addons.ResampleGrid unknowns_5deg.inf
 ```
@@ -268,27 +268,10 @@ Create the new unknown parameter file for the 2.5 degree mesh ```perturbationPoi
 ```bash
 java io.github.kensuke1984.kibrary.inversion.addons.MakeUnknownParameterFile perturbationPoint_2.5deg.inf perturbationLayer.inf 2.5 MU LAMBDA
 ```
-Rename the output file ```unknowns...``` to ```unknowns_2.5deg.inf```.<br>
-
-### DSM information files
-```java
-java io.github.kensuke1984.kibrary.Property
-```
-When prompted to, enter ```7``` (InformationFileMaker).<br>
-
-Edit the file ```io.github.kensuke1984.kibrary.dsminformation.InformationFileMaker.properties``` as follows
-
-```bash
-locationsPath pointLocations_1.25deg.inf
-stationInformationPath station.inf
-np 512
-tlen 3276.8
-catalogue True
-thetaRange 0.01 110 0.01
-```
+Rename the output file ```unknowns...``` to ```unknowns_2.5deg.inf```.
 
 ### station.inf
-
+In ```tutorial_inversion```, run:
 ```bash
 java io.github.kensuke1984.kibrary.inversion.StationInformationFile .
 ```
@@ -303,36 +286,50 @@ ICQ CN 49.5217 -67.2719
 A04 XN 59.9811 -122.9164
 ```
 
-### threedPartial folder
-Run
+### DSM information files
+In folder ```tutorial_inversion```, run:
+```java
+java io.github.kensuke1984.kibrary.Property
+```
+When prompted to, enter ```7``` (InformationFileMaker). Rename the output file to ```ifm.properties```, and edit it as follows:
+```bash
+locationsPath pointLocations_1.25deg.inf
+stationInformationPath station.inf
+np 512
+tlen 3276.8
+catalogue True
+thetaRange 0.01 110 0.01
+```
+
+To create the DSM information files to compute partials, run:
 ```bash
 java io.github.kensuke1984.kibrary.Operation ifm.properties
 ```
-
-The ```threedPartial``` folder contains 4 folders with input files for computation of partial derivatives using DSM:
+This will create the ```threedPartial``` folder. The ```threedPartial``` folder contains 4 sub-folders with input files for computation of partial derivatives using DSM:
 - BPcat: for catalog of backward-propagated wavefield using [shbpcat](https://github.com/afeborgeaud/shbpcat) and [psvbpcat](https://github.com/afeborgeaud/psvbpcat)
 - FPinfo: for the forward-propagated wavefield using [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1) and [psvfp](https://www.dropbox.com/s/9ry15uooueqgtl4/psvfp.zip?dl=1)
 - FPcat and BPinfo: not used in this tutorial
 
+Move to the ```threedPartial/BPcat``` folder, and run:
 ```bash
-cd BPcat
 mpirun -n 8 mpi-shbpcat < PREM_SH.inf
 mpirun -n 8 mpi-psvbpcat < PREM_PSV.inf
 ```
 
+Move to the ```threedPartial/FPinfo/031704A``` folder, and run:
 ```bash
-cd FPinfo/031704A
 mpirun -n 8 mpi-shfp < PREM_SH.inf
 mpirun -n 8 mpi-psvfp < PREM_PSV.inf
 ```
 
 ### Partial dataset
 
+In the ```threedPartial``` folder, run:
 ```java
 java io.github.kensuke1984.kibrary.Property
 ```
 When prompted to, enter ```22``` (AtAMaker).
-Rename the output file to atam.properties
+Rename the output file to ```atam.properties```.
 
 Create the file ```verticalMapping.inf``` by running
 ```bash
@@ -362,7 +359,7 @@ resamplingRate 1
 verticalMappingFile verticalMapping.inf
 ```
 
-Run
+To compute the partial derivatives from the backward- and forward-propagated wavefield computed using DSM, run:
 ```bash
 java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
@@ -372,11 +369,11 @@ Do the same for the PcP phase, replacing
 ```
 timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
 ```
-in ```atam.properties```. Here you can ignore the ```newUnknowns...``` file.
+in ```atam.properties```.
 
 # 9. Visualizing the kernels (Optional)
 
-To output ASCII files for the kernel for the ScS phase, run
+To output ASCII files for the kernel for the ScS phase, in ```threedPartial```, run
 ```
 java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_ScS.dat
 ```
@@ -385,7 +382,7 @@ This will create the folder ```KernelTemporalVisual``` with ASCII text files con
 
 # 10. Integrate the partials to a coarser mesh (2.5 by 2.5 degree)
 
-Voxels of size 1.25 by 1.25 degrees result in too many model parameters to be handled in the inversion (i.e., to compute the AtA matrix). In order to reduce the number of model parameters, we integrate the mesh into a coarser mesh with voxels of size 2.5 by 2.5 degree. To integrate the partials for the ScS phase, run:
+Voxels of size 1.25 by 1.25 degrees result in too many model parameters to be handled in the inversion (i.e., to compute the AtA matrix). In order to reduce the number of model parameters, we integrate the mesh into a coarser mesh with voxels of size 2.5 by 2.5 degree. To integrate the partials for the ScS phase, in ```threedPartial```, run:
 ```bash
 java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS.dat partial_ScS.dat ../unknowns_1.25deg.inf ../horizontalMapping_sampled32.inf
 ```
@@ -399,14 +396,14 @@ Rename the output files to ```partialID_PcP_2.5deg.dat``` and ```partial_PcP_2.5
 
 # 11. Convert partials from LAMBDA and MU to (LAMBDA+2MU) and MU
 
-We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M=LAMBDA+2MU* and *G=MU*, because the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
+We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M=LAMBDA+2MU* and *G=MU*, since the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
 <img src="https://render.githubusercontent.com/render/math?math=C_{ijpq}=\lambda\delta_{ij}\delta_{pq}%2B\mu\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}\right)">
 <br>
 <img src="https://render.githubusercontent.com/render/math?math=\qquad =M\delta_{ij}\delta_{pq}%2BG\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}-2\delta_{ij}\delta_{pq}\right)">
 <br><br>
 That is, the kernels for *LAMBDA* and *M* are identical, but the *LAMBDA* kernel is subtracted from the *MU* kernel to obtain the *G* kernel. This makes the *M* kernel sensitive only to P-velocity, and the *G* kernel only sensitive to the S-velocity, reducing trade-off between model parameters.
 
-To compute the kernels for *M* and *G* for the ScS phase for the 2.5 by 2.5 degree mesh, run
+To compute the kernels for *M* and *G* for the ScS phase for the 2.5 by 2.5 degree mesh, in ```threedPartial```, run
 ```
 java io.github.kensuke1984.kibrary.waveformdata.convert.LambdaMuToLambda2MuMu partialID_ScS_2.5deg.dat partial_ScS_2.5deg.dat
 ```
