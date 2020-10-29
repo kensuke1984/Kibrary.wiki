@@ -424,6 +424,18 @@ cat ../unknowns_2.5deg.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_2.5deg_MG.inf
 
 # 12. Combine data and partials for ScS and PcP
 
+In ```threedPartial```, run:
+```bash
+java io.github.kensuke1984.kibrary.waveformdata.addons.PartialIDMerge partialID_ScS_2.5deg_MG.dat partial_ScS_2.5deg_MG.dat partialID_PcP_2.5deg_MG.dat partial_PcP_2.5deg_MG.dat
+```
+Rename the output files to ```partialID_ScS_PcP_2.5deg_MG.dat``` and ```partial_ScS_PcP_2.5deg_MG.dat```.
+
+In ```tutorial_inversion/synthetic/filtered```, run:
+```bash
+java io.github.kensuke1984.kibrary.waveformdata.addons.BasicIDMerge waveformID_ScS.dat waveform_ScS.dat waveformID_PcP.dat waveform_PcP.dat
+```
+Rename the output files to ```waveformID_ScS_PcP.dat``` and ```waveform_ScS_PcP.dat```.
+
 # 13. Inversion
 
 Create the folder ```inversion``` (in ```threedPartial```). In folder ```inversion```, run:
@@ -435,10 +447,10 @@ Rename the output file to ```lmi.properties```.<br>
 
 Edit ```lmi.properties``` as follows:
 ```
-waveformIDPath ../../synthetic/filtered/waveformID_ScS.dat
-waveformPath ../../synthetic/filtered/waveform_ScS.dat
-partialIDPath ../partialID_ScS_2.5deg_MG.dat
-partialPath ../partial_ScS_2.5deg_MG.dat
+waveformIDPath ../../synthetic/filtered/waveformID_ScS_PcP.dat
+waveformPath ../../synthetic/filtered/waveform_ScS_PcP.dat
+partialIDPath ../partialID_ScS_PcP_2.5deg_MG.dat
+partialPath ../partial_ScS_PcP_2.5deg_MG.dat
 unknownParameterListPath ../unknowns_2.5deg_MG.inf
 stationInformationPath ../../station.inf
 inverseMethods CG
@@ -453,26 +465,11 @@ Launch the inversion by running:
 ```
 java io.github.kensuke1984.kibrary.Operation lmi.properties
 ```
-Rename the output folder to ```lmi_ScS```.
-
-Do the same for the PcP phase, replacing:
-```
-waveformIDPath ../../synthetic/filtered/waveformID_PcP.dat
-waveformPath ../../synthetic/filtered/waveform_PcP.dat
-partialIDPath ../partialID_PcP_2.5deg_MG.dat
-partialPath ../partial_PcP_2.5deg_MG.dat
-```
-in ```lmi.properties```. <br>
-
-Launch the inversion by running:
-```
-java io.github.kensuke1984.kibrary.Operation lmi.properties
-```
-Rename the output folder to ```lmi_PcP```.
+Rename the output folder to ```lmi```.
 
 # 14. Visualizing the results of the inversion
 
-In ```lmi_ScS```, run:
+In ```lmi```, run:
 ```bash
 cp ../../perturbationLayer.inf .
 java io.github.kensuke1984.kibrary.inversion.addons.VelocityField3D 2.5
