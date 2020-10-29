@@ -420,7 +420,9 @@ The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ``
 cat ../unknowns_2.5deg.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_2.5deg_MG.inf
 ```
 
-# 12. Inversion
+# 12. Combine data and partials for ScS and PcP
+
+# 13. Inversion
 
 Create the folder ```inversion``` (in ```threedPartial```). In folder ```inversion```, run:
 ```java
@@ -466,4 +468,18 @@ java io.github.kensuke1984.kibrary.Operation lmi.properties
 ```
 Rename the output folder to ```lmi_PcP```.
 
-# 13. Visualizing the results of the inversion
+# 14. Visualizing the results of the inversion
+
+In ```lmi_ScS```, run:
+```bash
+cp ../../perturbationLayer.inf .
+java io.github.kensuke1984.kibrary.inversion.addons.VelocityField3D 2.5
+```
+This will creates ASCII text files ```CG/velocityCGi.txt```, where ```i``` is the number of conjugate gradient (CG) vectors used. Each line gives for a given voxel:
+```latitude longitude depth dVs dVp dVb```
+where ```dVb``` is the perturbation in bulk velocity.
+
+To visualize the velocity file using *i* CG vectors, you can use the python script ```inversion.py``` in the [tutorial/SCRIPTS](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial/SCRIPTS) folder, running:
+```bash
+python inversion.py i
+```
