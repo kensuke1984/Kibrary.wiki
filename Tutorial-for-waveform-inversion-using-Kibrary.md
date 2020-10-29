@@ -371,6 +371,8 @@ timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
 ```
 in ```atam.properties```.
 
+*Note* partials computed using ```AtAMaker``` are already multiplied by the volume of each voxel (in contrast to partials computed using ```PartialDatasetMaker```.
+
 # 9. Visualizing the kernels (Optional)
 
 To output ASCII files for the kernel for the ScS phase, in ```threedPartial```, run
