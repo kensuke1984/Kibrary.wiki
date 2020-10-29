@@ -371,7 +371,7 @@ timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
 ```
 in ```atam.properties```.<br>
 
-*Note* partials computed using ```AtAMaker``` are already multiplied by the volume of each voxel (in contrast to partials computed using ```PartialDatasetMaker```.
+**Note**: partials computed using ```AtAMaker``` are already multiplied by the volume of each voxel (in contrast to partials computed using ```PartialDatasetMaker```.
 
 # 9. Visualizing the kernels (Optional)
 
