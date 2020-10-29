@@ -369,7 +369,7 @@ Do the same for the PcP phase, replacing
 ```
 timewindowPath ../synthetic/filtered/selectedTimewindow_PcP.dat
 ```
-in ```atam.properties```.
+in ```atam.properties```.<br>
 
 *Note* partials computed using ```AtAMaker``` are already multiplied by the volume of each voxel (in contrast to partials computed using ```PartialDatasetMaker```.
 
