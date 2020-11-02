@@ -333,7 +333,7 @@ Rename the output file to ```atam.properties```.
 
 Create the file ```verticalMapping.inf``` by running
 ```bash
-awk '{print $1,$2,NR-1}' ../perturbationLayer.inf > verticalMapping.inf
+awk '{print $1,$2,int((NR-1)/2)}' ../perturbationLayer.inf > verticalMapping_4layers.inf
 ```
 
 Edit ```atam.properties``` as follows:
@@ -356,14 +356,15 @@ filterNp 4
 backward false
 finalSamplingHz 1
 resamplingRate 1
-verticalMappingFile verticalMapping.inf
+verticalMappingFile verticalMapping_4layers.inf
 ```
 
 To compute the partial derivatives from the backward- and forward-propagated wavefield computed using DSM, run:
 ```bash
 java io.github.kensuke1984.kibrary.Operation atam.properties
 ```
-Rename the output files ```partial...``` and ```partialID...``` to ```partial_ScS.dat``` and ```partialID_ScS.dat```.<br>
+Rename the output files ```partial...``` and ```partialID...``` to ```partial_ScS.dat``` and ```partialID_ScS.dat```.
+Rename the output file ```newPerturbationLayers...``` to ```newPerturbationLayers_4layers.inf```, and ```newUnknowns...``` to ```newUnknowns_1.25deg_4layers.inf```.
 
 Do the same for the PcP phase, replacing
 ```
@@ -373,30 +374,21 @@ in ```atam.properties```.<br>
 
 **Note**: partials computed using ```AtAMaker``` are already multiplied by the volume of each voxel (in contrast to partials computed using ```PartialDatasetMaker```.
 
-# 9. Visualizing the kernels (Optional)
-
-To output ASCII files for the kernel for the ScS phase, in ```threedPartial```, run
-```
-java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_ScS.dat partial_ScS.dat
-```
-
-This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make an .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. Movies for PcP and ScS kernels can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES).
-
-# 10. Integrate the partials to a coarser mesh (2.5 by 2.5 degree)
+# 9. Integrate the partials to a coarser mesh (2.5 by 2.5 degree)
 
 Voxels of size 1.25 by 1.25 degrees result in too many model parameters to be handled in the inversion (i.e., to compute the AtA matrix). In order to reduce the number of model parameters, we integrate the mesh into a coarser mesh with voxels of size 2.5 by 2.5 degree. To integrate the partials for the ScS phase, in ```threedPartial```, run:
 ```bash
-java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS.dat partial_ScS.dat ../unknowns_1.25deg.inf ../horizontalMapping_sampled32.inf
+java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_ScS.dat partial_ScS.dat newUnknowns_1.25deg_4layers.inf ../horizontalMapping_sampled32.inf
 ```
 Rename the output files to ```partialID_ScS_2.5deg.dat``` and ```partial_ScS_2.5deg.dat```.<br>
 
 For the PcP phase, run:
 ```bash
-java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_PcP.dat partial_PcP.dat ../unknowns_1.25deg.inf ../horizontalMapping_sampled32.inf
+java io.github.kensuke1984.kibrary.waveformdata.addons.CombineParameters partialID_PcP.dat partial_PcP.dat newUnknowns_1.25deg_4layers.inf ../horizontalMapping_sampled32.inf
 ```
 Rename the output files to ```partialID_PcP_2.5deg.dat``` and ```partial_PcP_2.5deg.dat```.<br>
 
-# 11. Convert partials from LAMBDA and MU to (LAMBDA+2MU) and MU
+# 10. Convert partials from LAMBDA and MU to (LAMBDA+2MU) and MU
 
 We change the parametrization from *LAMBDA* and *MU* to the P- and S-wave moduli *M=LAMBDA+2MU* and *G=MU*, since the former parametrization introduce an apparent trade-off between S- and P-velocities. The elastic tensor for an isotropic medium is written equivalently as:<br><br>
 <img src="https://render.githubusercontent.com/render/math?math=C_{ijpq}=\lambda\delta_{ij}\delta_{pq}%2B\mu\left(\delta_{ip}\delta_{jq}%2B\delta_{iq}\delta_{jp}\right)">
@@ -417,10 +409,19 @@ java io.github.kensuke1984.kibrary.waveformdata.convert.LambdaMuToLambda2MuMu pa
 ```
 Rename the output files to ```partialID_PcP_2.5deg_MG.dat``` and ```partial_PcP_2.5deg_MG.dat```.
 
-The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```unknowns_2.5deg_MG.inf``` file by running:
+The new partial types are named *LAMBDA2MU* and *MU* in Kibrary. Create a new ```newUnknowns_1.25deg_4layers.inf``` file by running:
 ```bash
-cat ../unknowns_2.5deg.inf | sed s/LAMBDA/LAMBDA2MU/ > unknowns_2.5deg_MG.inf
+cat newUnknowns_1.25deg_4layers.inf | sed s/LAMBDA/LAMBDA2MU/ > newUnknowns_1.25deg_4layers.inf
 ```
+
+# 11. Visualizing the kernels (Optional)
+
+To output ASCII files for the kernel for the PcP phase, in ```threedPartial```, run
+```
+java io.github.kensuke1984.kibrary.quick.KernelVisual partialID_PcP_2.5deg_MG.dat partial_PcP_2.5deg_MG.dat
+```
+
+This will create the folder ```KernelTemporalVisual``` with ASCII text files containing kernel values. A python script [kernel.py](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/SCRIPTS/kernel.py) to make an .mpg movie from the kernel ASCII files can be found in the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder. Movies for PcP and ScS kernels can be found [here](https://github.com/kensuke1984/Kibrary/blob/anselme/tutorial/FIGURES).
 
 # 12. Combine data and partials for ScS and PcP
 
@@ -451,7 +452,7 @@ waveformIDPath ../../synthetic/filtered/waveformID_ScS_PcP.dat
 waveformPath ../../synthetic/filtered/waveform_ScS_PcP.dat
 partialIDPath ../partialID_ScS_PcP_2.5deg_MG.dat
 partialPath ../partial_ScS_PcP_2.5deg_MG.dat
-unknownParameterListPath ../unknowns_2.5deg_MG.inf
+unknownParameterListPath ../newUnknowns_1.25deg_4layers.inf
 stationInformationPath ../../station.inf
 inverseMethods CG
 modelCovariance true
@@ -471,7 +472,7 @@ Rename the output folder to ```lmi```.
 
 In ```lmi```, run:
 ```bash
-cp ../../perturbationLayer.inf .
+cp ../../newPerturbationLayers_4layers.inf perturbationLayer.inf
 java io.github.kensuke1984.kibrary.inversion.addons.VelocityField3D 2.5
 ```
 This will creates ASCII text files ```CG/velocityCGi.txt```, where ```i``` is the number of conjugate gradient (CG) vectors used. Each line gives for a given voxel:
