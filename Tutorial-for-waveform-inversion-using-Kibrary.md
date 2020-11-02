@@ -331,7 +331,7 @@ java io.github.kensuke1984.kibrary.Property
 When prompted to, enter ```22``` (AtAMaker).
 Rename the output file to ```atam.properties```.
 
-Create the file ```verticalMapping.inf``` by running
+Create the file ```verticalMapping_4layers.inf``` by running
 ```bash
 awk '{print $1,$2,int((NR-1)/2)}' ../perturbationLayer.inf > verticalMapping_4layers.inf
 ```
