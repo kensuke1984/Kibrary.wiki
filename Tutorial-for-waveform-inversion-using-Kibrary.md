@@ -3,8 +3,8 @@ The data, property files (.properties), and scripts for this tutorial can be fou
 
 # 1. Prerequisite
 - Check you have Java 8 installed on your system
-- Download the executable JAR file of [Kibrary](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1), anselme branch
-- Dowload the executable JAR file of [TomoTool](https://www.dropbox.com/s/r6l2npi2vnry0xf/tomoTool.jar?dl=1)
+- Follow the [installation instructions for Kibrary (anselme branch)](https://github.com/afeborgeaud/Kibrary). Alternatively, you can download the executable JAR file of [Kibrary](https://www.dropbox.com/s/6mm0cfk259x8l25/kibrary-anselme.jar?dl=1).
+- Follow the [installation instructions for TomoTool](https://github.com/afeborgeaud/TomoTool). Alternatively, you can download the executable JAR file of [TomoTool](https://www.dropbox.com/s/r6l2npi2vnry0xf/tomoTool.jar?dl=1)
 - Download [shbpcat](https://github.com/afeborgeaud/shbpcat/archive/master.zip), and [psvbpcat](https://github.com/afeborgeaud/psvbpcat/archive/master.zip)
 - Dowload [tish](https://www.dropbox.com/s/o3n8tlhy4ul4a6y/tish.zip?dl=1), [tipsv](https://www.dropbox.com/s/0w7d3zjociif6hl/tipsv.zip?dl=1), [shfp](https://www.dropbox.com/s/9ry15uooueqgtl4/shfp.zip?dl=1), and [psvfp](https://www.dropbox.com/s/tfbaomexgxcgww7/psvfp.zip?dl=1)
 - Download the seismic data (SAC files for event 031704A) [here](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial/031704A) (or from the [tutorial](https://github.com/kensuke1984/Kibrary/tree/anselme/tutorial) folder). Create the folder ```tutorial_inversion```, and move the data folder ```031704A``` you just downloaded to ```tutorial_inversion```. ```tutorial_inversion``` is the root folder for this tutorial.
